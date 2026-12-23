@@ -1,0 +1,28 @@
+FROM php:8.2-apache
+
+# Install PDO MySQL extension and enable mod_rewrite
+RUN docker-php-ext-install pdo pdo_mysql \
+    && a2enmod rewrite
+
+# Configure AllowOverride All so .htaccess rules (e.g., uploads/.htaccess) are enforced
+RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+
+# Send PHP error logs to stderr for Vercel Runtime Logs and hide raw errors from users
+RUN printf "display_errors=Off\nlog_errors=On\nerror_log=/dev/stderr\nupload_max_filesize=2M\npost_max_size=4M\nsession.save_path=/tmp\n" > /usr/local/etc/php/conf.d/vercel.ini
+
+# Copy application source
+COPY . /var/www/html/
+
+# Ensure upload directories exist and are writable by Apache
+RUN mkdir -p /var/www/html/uploads/attachments /var/www/html/uploads/equipment \
+    && chown -R www-data:www-data /var/www/html/uploads \
+    && chmod -R 775 /var/www/html/uploads
+
+# Serve from root domain on Vercel
+ENV APP_BASE_URL=""
+ENV APP_TIMEZONE="Asia/Jakarta"
+
+EXPOSE 80
+
+# Listen on port 80 by default (Vercel container default) or $PORT if overridden
+CMD ["sh", "-c", "PORT=${PORT:-80}; sed -i \"s/Listen 80/Listen ${PORT}/g\" /etc/apache2/ports.conf; sed -i \"s/<VirtualHost \\*:80>/<VirtualHost *:${PORT}>/g\" /etc/apache2/sites-available/000-default.conf; exec apache2-foreground"]
