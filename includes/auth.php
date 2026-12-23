@@ -232,6 +232,12 @@ function verifyCsrf(?string $token = null): bool
     return false;
 }
 
+// Pastikan cookie double-submit CSRF terkirim sebelum output HTML dimulai
+// (penting untuk container stateless di Vercel di mana instance bisa berganti antara GET dan POST).
+if (PHP_SAPI !== 'cli' && !headers_sent() && in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+    csrfToken();
+}
+
 /**
  * Memaksa verifikasi CSRF atau hentikan dengan HTTP 403 (HTML ter-style, bukan layar putih).
  */
