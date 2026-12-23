@@ -7,15 +7,16 @@ $activeNav = $activeNav ?? 'siaran';
 ?>
 
 <?php if ($layoutMode === 'admin'): ?>
-<!-- Admin 4-Tab Bottom Navigation (SCR-06) -->
+<!-- Admin 5-Tab Bottom Navigation -->
 <nav class="fixed bottom-0 left-0 right-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.06)] border-t border-slate-200/80">
-    <div class="h-16 px-gutter-compact max-w-4xl mx-auto grid grid-cols-4 items-center">
+    <div class="h-16 px-gutter-compact max-w-4xl mx-auto grid grid-cols-5 items-center">
         <?php
         $adminTabs = [
             ['key' => 'dispatch',  'href' => url('admin/dispatch.php'),  'icon' => 'tune',               'label' => 'Dispatch'],
-            ['key' => 'schedules', 'href' => url('admin/schedules.php'), 'icon' => 'calendar_view_week', 'label' => 'Jadwal On-Air'],
-            ['key' => 'equipment', 'href' => url('admin/equipment.php'), 'icon' => 'inventory_2',        'label' => 'Inventaris Vault'],
-            ['key' => 'audit',     'href' => url('admin/audit.php'),     'icon' => 'fact_check',         'label' => 'Log & Audit'],
+            ['key' => 'schedules', 'href' => url('admin/schedules.php'), 'icon' => 'calendar_view_week', 'label' => 'Jadwal'],
+            ['key' => 'equipment', 'href' => url('admin/equipment.php'), 'icon' => 'inventory_2',        'label' => 'Vault'],
+            ['key' => 'audit',     'href' => url('admin/audit.php'),     'icon' => 'fact_check',         'label' => 'Audit'],
+            ['key' => 'users',     'href' => url('admin/users.php'),     'icon' => 'manage_accounts',    'label' => 'Akun'],
         ];
         foreach ($adminTabs as $tab):
             $isActive = ($activeNav === $tab['key']);
