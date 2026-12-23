@@ -57,11 +57,11 @@ $sql = "
 ";
 $params = [];
 if ($search !== '') {
-    $sql .= ' AND (l.ticket_code LIKE ? OR u.nama LIKE ? OR u.nim LIKE ? OR e.name LIKE ?)';
+    $sql .= ' AND (LOWER(l.ticket_code) LIKE LOWER(?) OR LOWER(u.nama) LIKE LOWER(?) OR LOWER(COALESCE(u.nim, \'\')) LIKE LOWER(?) OR LOWER(e.name) LIKE LOWER(?))';
     $like = '%' . $search . '%';
     array_push($params, $like, $like, $like, $like);
 }
-$sql .= " ORDER BY FIELD(l.status, 'pending', 'terlambat', 'dipinjam', 'disetujui', 'ditolak', 'dikembalikan', 'dibatalkan'), l.id DESC";
+$sql .= " ORDER BY CASE l.status WHEN 'pending' THEN 1 WHEN 'terlambat' THEN 2 WHEN 'dipinjam' THEN 3 WHEN 'disetujui' THEN 4 WHEN 'ditolak' THEN 5 WHEN 'dikembalikan' THEN 6 WHEN 'dibatalkan' THEN 7 ELSE 8 END, l.id DESC";
 
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);

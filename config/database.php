@@ -14,7 +14,36 @@ require_once __DIR__ . '/app.php';
  * @throws RuntimeException ketika konfigurasi tidak valid/kosong
  * @throws PDOException ketika koneksi jaringan/autentikasi DB gagal
  */
-function createPDOConnection(): PDO
+function ensurePostgresSchema(PDO $pdo): void
+{
+    $exists = $pdo->query("SELECT to_regclass('public.users')")->fetchColumn();
+    if ($exists !== null && $exists !== false) {
+        return;
+    }
+
+    $schemaFile = dirname(__DIR__) . '/database/schema.pgsql.sql';
+    $seedFile = dirname(__DIR__) . '/database/seed.pgsql.sql';
+    if (!is_file($schemaFile)) {
+        return;
+    }
+
+    // Advisory lock agar inisialisasi pertama aman dari race condition antar container Vercel
+    $pdo->exec('SELECT pg_advisory_lock(771077)');
+    try {
+        $existsAfterLock = $pdo->query("SELECT to_regclass('public.users')")->fetchColumn();
+        if ($existsAfterLock !== null && $existsAfterLock !== false) {
+            return;
+        }
+        $pdo->exec((string) file_get_contents($schemaFile));
+        if (is_file($seedFile)) {
+            $pdo->exec((string) file_get_contents($seedFile));
+        }
+    } finally {
+        $pdo->exec('SELECT pg_advisory_unlock(771077)');
+    }
+}
+
+function createPDOConnection(bool $autoInit = true): PDO
 {
     $env = loadEnvConfig();
 
@@ -31,6 +60,34 @@ function createPDOConnection(): PDO
         throw new RuntimeException('INVALID_LOCALHOST_HOST');
     }
 
+    $driver = $env['DB_DRIVER'] ?? 'mysql';
+    $options = [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+        PDO::ATTR_TIMEOUT => (int) ($env['DB_TIMEOUT'] ?? 5),
+    ];
+
+    if ($driver === 'pgsql') {
+        $sslMode = $env['DB_SSLMODE'] ?? (!empty($env['DB_SSL']) ? 'require' : 'prefer');
+        if (!in_array($sslMode, ['disable', 'allow', 'prefer', 'require', 'verify-ca', 'verify-full'], true)) {
+            $sslMode = 'require';
+        }
+        $dsn = sprintf(
+            'pgsql:host=%s;port=%s;dbname=%s;sslmode=%s',
+            $env['DB_HOST'],
+            $env['DB_PORT'],
+            $env['DB_NAME'],
+            $sslMode
+        );
+        $pdo = new PDO($dsn, $env['DB_USER'], $env['DB_PASS'], $options);
+        $pdo->exec("SET TIME ZONE 'Asia/Jakarta'");
+        if ($autoInit) {
+            ensurePostgresSchema($pdo);
+        }
+        return $pdo;
+    }
+
     $dsn = sprintf(
         'mysql:host=%s;port=%s;dbname=%s;charset=%s',
         $env['DB_HOST'],
@@ -39,14 +96,7 @@ function createPDOConnection(): PDO
         $env['DB_CHARSET']
     );
 
-    $options = [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        PDO::ATTR_EMULATE_PREPARES => false,
-        PDO::ATTR_TIMEOUT => (int) ($env['DB_TIMEOUT'] ?? 5),
-    ];
-
-    // Aktifkan TLS/SSL untuk database cloud (TiDB Cloud, Aiven, dsb.)
+    // Aktifkan TLS/SSL untuk database cloud MySQL (TiDB Cloud, Aiven, dsb.)
     if (!empty($env['DB_SSL']) && defined('PDO::MYSQL_ATTR_SSL_CA')) {
         $caPath = (string) ($env['DB_SSL_CA'] ?? '');
         if ($caPath === '' && is_readable('/etc/ssl/certs/ca-certificates.crt')) {
@@ -133,7 +183,7 @@ function getDB(): PDO
             $keys = substr($e->getMessage(), strlen('ENV_MISSING:'));
             renderDatabaseErrorPage(
                 'Database Belum Dikonfigurasi',
-                'Aplikasi berjalan normal, namun environment variable database remote belum diatur pada server hosting.',
+                'Aplikasi berjalan normal, namun environment variable database belum diatur. Hubungkan Neon PostgreSQL di Vercel Storage (DATABASE_URL) atau isi variabel MySQL remote.',
                 'Variabel wajib: ' . $keys . ' (atau DATABASE_URL)'
             );
         }

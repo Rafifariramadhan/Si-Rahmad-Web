@@ -93,11 +93,11 @@ if ($filterDay !== 'all' && in_array($filterDay, $days, true)) {
     $params[] = $filterDay;
 }
 if ($search !== '') {
-    $sql .= ' AND (program_title LIKE ? OR host_name LIKE ? OR genre LIKE ?)';
+    $sql .= ' AND (LOWER(program_title) LIKE LOWER(?) OR LOWER(host_name) LIKE LOWER(?) OR LOWER(genre) LIKE LOWER(?))';
     $like = '%' . $search . '%';
     array_push($params, $like, $like, $like);
 }
-$sql .= " ORDER BY FIELD(day_of_week,'Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'), start_time ASC";
+$sql .= " ORDER BY CASE day_of_week WHEN 'Senin' THEN 1 WHEN 'Selasa' THEN 2 WHEN 'Rabu' THEN 3 WHEN 'Kamis' THEN 4 WHEN 'Jumat' THEN 5 WHEN 'Sabtu' THEN 6 WHEN 'Minggu' THEN 7 ELSE 8 END, start_time ASC";
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $allRows = $stmt->fetchAll();

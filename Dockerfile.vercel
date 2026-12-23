@@ -1,8 +1,10 @@
 FROM php:8.2-apache
 
-# Install PDO MySQL extension and enable mod_rewrite + mod_headers
-RUN docker-php-ext-install pdo pdo_mysql \
-    && a2enmod rewrite headers
+# Install PDO MySQL & PostgreSQL extensions (libpq-dev for Neon Postgres) and enable mod_rewrite + mod_headers
+RUN apt-get update && apt-get install -y --no-install-recommends libpq-dev \
+    && docker-php-ext-install pdo pdo_mysql pdo_pgsql \
+    && a2enmod rewrite headers \
+    && rm -rf /var/lib/apt/lists/*
 
 # Configure AllowOverride All so .htaccess rules are enforced and silence AH00558 notice
 RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \

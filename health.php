@@ -18,14 +18,19 @@ $response = [
     'service' => 'sirahmat',
     'runtime' => $runtime,
     'php_version' => PHP_VERSION,
+    'db_driver' => $env['DB_DRIVER'] ?? 'mysql',
     'db' => 'unknown',
     'timestamp' => date(DATE_ATOM),
 ];
 
 try {
-    $pdo = createPDOConnection();
+    $pdo = createPDOConnection(true);
     $pdo->query('SELECT 1')->fetchColumn();
     $response['db'] = 'connected';
+    if (($env['DB_DRIVER'] ?? 'mysql') === 'pgsql') {
+        $tbl = $pdo->query("SELECT to_regclass('public.users')")->fetchColumn();
+        $response['tables_ready'] = ($tbl !== null && $tbl !== false);
+    }
     http_response_code(200);
 } catch (PDOException $e) {
     error_log('Health check DB error: ' . $e->getMessage());

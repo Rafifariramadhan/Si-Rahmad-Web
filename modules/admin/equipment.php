@@ -97,7 +97,7 @@ if ($catFilter !== 'all' && in_array($catFilter, $categories, true)) {
     $params[] = $catFilter;
 }
 if ($search !== '') {
-    $sql .= ' AND (name LIKE ? OR code LIKE ? OR short_desc LIKE ?)';
+    $sql .= ' AND (LOWER(name) LIKE LOWER(?) OR LOWER(code) LIKE LOWER(?) OR LOWER(short_desc) LIKE LOWER(?))';
     $like = '%' . $search . '%';
     array_push($params, $like, $like, $like);
 }

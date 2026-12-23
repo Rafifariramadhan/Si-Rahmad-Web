@@ -111,13 +111,17 @@ function timeAgoIndo(string $datetime): string
  */
 function syncLoanLifecycleAlerts(PDO $pdo): void
 {
+    $now = date('Y-m-d H:i:s');
+    $plus2h = date('Y-m-d H:i:s', strtotime('+2 hours'));
+
     // 1. Tandai peminjaman 'dipinjam' yang melewati end_datetime menjadi 'terlambat'
-    $overdueStmt = $pdo->query("
+    $overdueStmt = $pdo->prepare("
         SELECT l.id, l.user_id, l.ticket_code, e.name AS equipment_name
         FROM loans l
         JOIN equipment e ON e.id = l.equipment_id
-        WHERE l.status = 'dipinjam' AND l.end_datetime < NOW()
+        WHERE l.status = 'dipinjam' AND l.end_datetime < ?
     ");
+    $overdueStmt->execute([$now]);
     $overdueRows = $overdueStmt->fetchAll();
 
     if (!empty($overdueRows)) {
@@ -140,13 +144,14 @@ function syncLoanLifecycleAlerts(PDO $pdo): void
     }
 
     // 2. Pengingat H-2 jam sebelum batas kembali
-    $soonStmt = $pdo->query("
+    $soonStmt = $pdo->prepare("
         SELECT l.id, l.user_id, l.ticket_code, l.end_datetime, e.name AS equipment_name
         FROM loans l
         JOIN equipment e ON e.id = l.equipment_id
         WHERE l.status = 'dipinjam'
-          AND l.end_datetime BETWEEN NOW() AND DATE_ADD(NOW(), INTERVAL 2 HOUR)
+          AND l.end_datetime BETWEEN ? AND ?
     ");
+    $soonStmt->execute([$now, $plus2h]);
     $soonRows = $soonStmt->fetchAll();
     if (!empty($soonRows)) {
         $checkNotif = $pdo->prepare("SELECT COUNT(*) FROM notifications WHERE loan_id = ? AND type = 'reminder' AND title LIKE 'Pengingat H-2%'");
@@ -172,16 +177,18 @@ function syncLoanLifecycleAlerts(PDO $pdo): void
  */
 function getCurrentAvailableUnits(PDO $pdo, array $equipment): int
 {
+    $now = date('Y-m-d H:i:s');
+    $plus4h = date('Y-m-d H:i:s', strtotime('+4 hours'));
     $usable = max(0, (int) $equipment['total_units'] - (int) $equipment['maintenance_units']);
     $stmt = $pdo->prepare("
         SELECT COALESCE(SUM(quantity), 0)
         FROM loans
         WHERE equipment_id = ?
           AND status IN ('dipinjam', 'terlambat', 'disetujui')
-          AND start_datetime <= DATE_ADD(NOW(), INTERVAL 4 HOUR)
-          AND end_datetime >= NOW()
+          AND start_datetime <= ?
+          AND end_datetime >= ?
     ");
-    $stmt->execute([(int) $equipment['id']]);
+    $stmt->execute([(int) $equipment['id'], $plus4h, $now]);
     $used = (int) $stmt->fetchColumn();
     return max(0, $usable - $used);
 }

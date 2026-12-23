@@ -55,7 +55,7 @@ $sql = "
 ";
 $params = [];
 if ($search !== '') {
-    $sql .= ' AND (a.action LIKE ? OR a.details LIKE ? OR u.nama LIKE ?)';
+    $sql .= ' AND (LOWER(a.action) LIKE LOWER(?) OR LOWER(a.details) LIKE LOWER(?) OR LOWER(COALESCE(u.nama, \'\')) LIKE LOWER(?))';
     $like = '%' . $search . '%';
     array_push($params, $like, $like, $like);
 }

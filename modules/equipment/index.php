@@ -25,7 +25,7 @@ if ($category !== 'all') {
     $params[] = $category;
 }
 if ($search !== '') {
-    $sql .= ' AND (name LIKE ? OR short_desc LIKE ? OR code LIKE ? OR category LIKE ?)';
+    $sql .= ' AND (LOWER(name) LIKE LOWER(?) OR LOWER(short_desc) LIKE LOWER(?) OR LOWER(code) LIKE LOWER(?) OR LOWER(category) LIKE LOWER(?))';
     $like = '%' . $search . '%';
     array_push($params, $like, $like, $like, $like);
 }

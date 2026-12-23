@@ -52,8 +52,9 @@ function loadEnvConfig(): array
     }
 
     $localFile = __DIR__ . '/.env.php';
-    $fileCfg = is_file($localFile) ? require $localFile : [];
     $isProd = isProductionRuntime();
+    // Di production/Vercel, prioritaskan environment variables hosting (jangan pernah override dari .env.php lokal)
+    $fileCfg = (!$isProd && is_file($localFile)) ? require $localFile : [];
 
     $envOrDefault = static function (array $keys, mixed $default, bool $allowEmpty = false) use ($fileCfg) {
         foreach ($keys as $key) {
@@ -74,12 +75,18 @@ function loadEnvConfig(): array
         return $default;
     };
 
-    // Dukungan connection string tunggal (mis. mysql://user:pass@host:port/dbname?ssl-mode=REQUIRED)
+    // Dukungan connection string tunggal (PostgreSQL Neon / MySQL cloud)
     $urlParsed = [];
-    $rawDbUrl = (string) $envOrDefault(['DATABASE_URL', 'MYSQL_URL'], '');
+    $rawDbUrl = (string) $envOrDefault(['DATABASE_URL', 'POSTGRES_URL', 'POSTGRES_URL_NON_POOLING', 'MYSQL_URL'], '');
     if ($rawDbUrl !== '') {
         $parts = parse_url($rawDbUrl);
         if (is_array($parts)) {
+            $scheme = strtolower((string) ($parts['scheme'] ?? ''));
+            if (in_array($scheme, ['postgres', 'postgresql', 'pgsql'], true)) {
+                $urlParsed['driver'] = 'pgsql';
+            } elseif (in_array($scheme, ['mysql', 'mariadb'], true)) {
+                $urlParsed['driver'] = 'mysql';
+            }
             $urlParsed['host'] = $parts['host'] ?? '';
             $urlParsed['port'] = isset($parts['port']) ? (string) $parts['port'] : '';
             $urlParsed['user'] = isset($parts['user']) ? rawurldecode($parts['user']) : '';
@@ -88,24 +95,45 @@ function loadEnvConfig(): array
             if (!empty($parts['query'])) {
                 parse_str($parts['query'], $queryParams);
                 $sslMode = strtolower((string) ($queryParams['ssl-mode'] ?? $queryParams['sslmode'] ?? ''));
-                if (in_array($sslMode, ['required', 'verify_ca', 'verify_identity', 'true', '1'], true)) {
+                if (in_array($sslMode, ['require', 'required', 'verify-ca', 'verify_ca', 'verify-full', 'verify_identity', 'true', '1'], true)) {
                     $urlParsed['ssl'] = true;
+                    $urlParsed['sslmode'] = in_array($sslMode, ['verify-full', 'verify-ca', 'require'], true) ? $sslMode : 'require';
+                } elseif ($sslMode === 'disable') {
+                    $urlParsed['ssl'] = false;
+                    $urlParsed['sslmode'] = 'disable';
                 }
             }
         }
     }
 
+    // Deteksi driver: DB_DRIVER eksplisit -> scheme DATABASE_URL -> PGHOST -> mysql (XAMPP default)
+    $explicitDriver = strtolower((string) $envOrDefault(['DB_DRIVER', 'DB_CONNECTION'], ''));
+    $hasPgHost = (string) $envOrDefault(['PGHOST'], '') !== '';
+    if (in_array($explicitDriver, ['pgsql', 'postgres', 'postgresql'], true)) {
+        $driver = 'pgsql';
+    } elseif ($explicitDriver === 'mysql') {
+        $driver = 'mysql';
+    } elseif (!empty($urlParsed['driver'])) {
+        $driver = $urlParsed['driver'];
+    } elseif ($hasPgHost) {
+        $driver = 'pgsql';
+    } else {
+        $driver = 'mysql';
+    }
+
     // Tidak ada fallback ke 127.0.0.1/root saat production runtime
-    $defaultHost = $urlParsed['host'] ?? ($isProd ? '' : '127.0.0.1');
-    $defaultPort = $urlParsed['port'] ?? '3306';
-    $defaultName = $urlParsed['name'] ?? ($isProd ? '' : 'sirahmat');
-    $defaultUser = $urlParsed['user'] ?? ($isProd ? '' : 'root');
+    $defaultHost = !empty($urlParsed['host']) ? $urlParsed['host'] : ($isProd ? '' : '127.0.0.1');
+    $defaultPort = !empty($urlParsed['port']) ? $urlParsed['port'] : ($driver === 'pgsql' ? '5432' : '3306');
+    $defaultName = !empty($urlParsed['name']) ? $urlParsed['name'] : ($isProd ? '' : 'sirahmat');
+    $defaultUser = !empty($urlParsed['user']) ? $urlParsed['user'] : ($isProd ? '' : 'root');
     $defaultPass = $urlParsed['pass'] ?? '';
     $defaultBase = $isProd ? '' : '/sirahmat';
 
     $sslCa = (string) $envOrDefault(['DB_SSL_CA', 'MYSQL_ATTR_SSL_CA'], '');
-    $sslFlagRaw = strtolower((string) $envOrDefault(['DB_SSL', 'DB_SSL_ENABLED'], ($urlParsed['ssl'] ?? false) ? 'true' : 'false'));
-    $sslEnabled = in_array($sslFlagRaw, ['1', 'true', 'yes', 'required'], true) || $sslCa !== '';
+    $sslFlagRaw = strtolower((string) $envOrDefault(['DB_SSL', 'DB_SSL_ENABLED'], ($urlParsed['ssl'] ?? ($driver === 'pgsql' && $isProd)) ? 'true' : 'false'));
+    $sslEnabled = in_array($sslFlagRaw, ['1', 'true', 'yes', 'required', 'require'], true) || $sslCa !== '';
+    $sslModeDefault = $urlParsed['sslmode'] ?? ($sslEnabled ? 'require' : 'prefer');
+    $sslMode = strtolower((string) $envOrDefault(['DB_SSLMODE'], $sslModeDefault));
 
     $sslVerifyRaw = strtolower((string) $envOrDefault(['DB_SSL_VERIFY'], 'true'));
     $sslVerify = !in_array($sslVerifyRaw, ['0', 'false', 'no'], true);
@@ -113,13 +141,15 @@ function loadEnvConfig(): array
     $config = [
         'APP_ENV'          => (string) $envOrDefault(['APP_ENV'], $isProd ? 'production' : 'local'),
         'IS_PROD'          => $isProd,
-        'DB_HOST'          => (string) $envOrDefault(['DB_HOST', 'MYSQLHOST'], $defaultHost),
-        'DB_PORT'          => (string) $envOrDefault(['DB_PORT', 'MYSQLPORT'], $defaultPort),
-        'DB_NAME'          => (string) $envOrDefault(['DB_NAME', 'MYSQLDATABASE'], $defaultName),
-        'DB_USER'          => (string) $envOrDefault(['DB_USER', 'MYSQLUSER'], $defaultUser),
-        'DB_PASS'          => (string) $envOrDefault(['DB_PASS', 'MYSQLPASSWORD'], $defaultPass, true),
-        'DB_CHARSET'       => (string) $envOrDefault(['DB_CHARSET'], 'utf8mb4'),
+        'DB_DRIVER'        => $driver,
+        'DB_HOST'          => (string) $envOrDefault(['DB_HOST', 'PGHOST', 'MYSQLHOST'], $defaultHost),
+        'DB_PORT'          => (string) $envOrDefault(['DB_PORT', 'PGPORT', 'MYSQLPORT'], $defaultPort),
+        'DB_NAME'          => (string) $envOrDefault(['DB_NAME', 'PGDATABASE', 'MYSQLDATABASE'], $defaultName),
+        'DB_USER'          => (string) $envOrDefault(['DB_USER', 'PGUSER', 'MYSQLUSER'], $defaultUser),
+        'DB_PASS'          => (string) $envOrDefault(['DB_PASS', 'PGPASSWORD', 'MYSQLPASSWORD'], $defaultPass, true),
+        'DB_CHARSET'       => (string) $envOrDefault(['DB_CHARSET'], $driver === 'pgsql' ? 'utf8' : 'utf8mb4'),
         'DB_SSL'           => $sslEnabled,
+        'DB_SSLMODE'       => $sslMode,
         'DB_SSL_CA'        => $sslCa,
         'DB_SSL_VERIFY'    => $sslVerify,
         'DB_TIMEOUT'       => max(2, (int) $envOrDefault(['DB_TIMEOUT'], 5)),
