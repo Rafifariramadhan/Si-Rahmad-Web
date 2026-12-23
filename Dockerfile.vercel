@@ -18,7 +18,9 @@ RUN mkdir -p /var/www/html/uploads/attachments /var/www/html/uploads/equipment \
     && chown -R www-data:www-data /var/www/html/uploads \
     && chmod -R 775 /var/www/html/uploads
 
-# Serve from root domain on Vercel
+# Serve from root domain in production mode on Vercel (no 127.0.0.1 DB fallback)
+ENV APP_ENV="production"
+ENV VERCEL_CONTAINER="1"
 ENV APP_BASE_URL=""
 ENV APP_TIMEZONE="Asia/Jakarta"
 

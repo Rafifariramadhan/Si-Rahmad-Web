@@ -7,6 +7,9 @@
 .env.*
 !.env.example
 config/.env.php
+config.local.php
+config/config.local.php
+*.local.php
 !config/.env.example.php
 *.pem
 *.key
