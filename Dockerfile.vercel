@@ -1,8 +1,8 @@
 FROM php:8.2-apache
 
-# Install PDO MySQL extension and enable mod_rewrite
+# Install PDO MySQL extension and enable mod_rewrite + mod_headers
 RUN docker-php-ext-install pdo pdo_mysql \
-    && a2enmod rewrite
+    && a2enmod rewrite headers
 
 # Configure AllowOverride All so .htaccess rules (e.g., uploads/.htaccess) are enforced
 RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf

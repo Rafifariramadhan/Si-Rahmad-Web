@@ -15,7 +15,7 @@ $itemHoverClass = $isAdminLayout ? 'hover:bg-slate-100 text-slate-700' : 'hover:
     </div>
     <div class="flex flex-col gap-1">
         <?php if ($currentUser['role'] === 'admin'): ?>
-            <a href="<?= e(url('modules/admin/dispatch.php')) ?>" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold <?= $itemHoverClass ?>">
+            <a href="<?= e(url('admin/dispatch.php')) ?>" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold <?= $itemHoverClass ?>">
                 <span class="material-symbols-outlined text-[18px] text-primary-container">tune</span>
                 <span>Dispatch &amp; Approval Deck</span>
             </a>
@@ -34,7 +34,7 @@ $itemHoverClass = $isAdminLayout ? 'hover:bg-slate-100 text-slate-700' : 'hover:
                 <?php endif; ?>
             </a>
         <?php endif; ?>
-        <form action="<?= e(url('logout.php')) ?>" method="post" class="m-0">
+        <form action="<?= e(url($currentUser['role'] === 'admin' ? 'admin/logout.php' : 'logout.php')) ?>" method="post" class="m-0">
             <?= csrfField() ?>
             <button type="submit" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/10 transition-colors">
                 <span class="material-symbols-outlined text-[18px]">logout</span>

@@ -1,4 +1,8 @@
 <?php
+if (!defined('ADMIN_ROUTER_ENTRY')) {
+    http_response_code(403);
+    exit('Akses langsung ditolak. Gunakan portal /admin/.');
+}
 /**
  * Endpoint aksi Admin Staf Teknik:
  * - approve, reject, offer_alternative, checkout, return, toggle_autocheck
@@ -22,7 +26,7 @@ if ($action === 'toggle_autocheck') {
     $current = $_SESSION['auto_check_conflict'] ?? true;
     $_SESSION['auto_check_conflict'] = !$current;
     setFlash('success', $_SESSION['auto_check_conflict'] ? 'Mode Auto-Check Bentrok diaktifkan.' : 'Mode Auto-Check Bentrok dinonaktifkan sementara.');
-    header('Location: ' . url('modules/admin/dispatch.php?tab=' . urlencode($redirectTab)));
+    header('Location: ' . url('admin/dispatch.php?tab=' . urlencode($redirectTab)));
     exit;
 }
 
@@ -33,14 +37,14 @@ $loan = $stmt->fetch();
 
 if (!$loan) {
     setFlash('error', 'Tiket peminjaman tidak ditemukan.');
-    header('Location: ' . url('modules/admin/dispatch.php?tab=' . urlencode($redirectTab)));
+    header('Location: ' . url('admin/dispatch.php?tab=' . urlencode($redirectTab)));
     exit;
 }
 
 if ($action === 'approve') {
     if ($loan['status'] !== 'pending') {
         setFlash('error', 'Hanya tiket berstatus Menunggu Persetujuan yang dapat disetujui.');
-        header('Location: ' . url('modules/admin/dispatch.php?tab=' . urlencode($redirectTab)));
+        header('Location: ' . url('admin/dispatch.php?tab=' . urlencode($redirectTab)));
         exit;
     }
 
@@ -49,7 +53,7 @@ if ($action === 'approve') {
     $autoCheck = $_SESSION['auto_check_conflict'] ?? true;
     if ($conflict['stock_conflict'] || ($autoCheck && $conflict['schedule_conflict'])) {
         setFlash('error', 'Persetujuan ditolak sistem (Anti-Double Booking): ' . $conflict['reason']);
-        header('Location: ' . url('modules/admin/dispatch.php?tab=pending'));
+        header('Location: ' . url('admin/dispatch.php?tab=pending'));
         exit;
     }
 
@@ -67,20 +71,20 @@ if ($action === 'approve') {
     addAuditLog($pdo, (int) $currentUser['id'], 'APPROVE_LOAN', 'loan', $loanId, "Menyetujui tiket #{$loan['ticket_code']} ({$loan['equipment_name']} x{$loan['quantity']}).");
 
     setFlash('success', "Tiket #{$loan['ticket_code']} disetujui! Siap untuk serah terima fisik.");
-    header('Location: ' . url('modules/admin/dispatch.php?tab=' . urlencode($redirectTab)));
+    header('Location: ' . url('admin/dispatch.php?tab=' . urlencode($redirectTab)));
     exit;
 }
 
 if ($action === 'reject') {
     if ($loan['status'] !== 'pending') {
         setFlash('error', 'Hanya tiket pending yang dapat ditolak.');
-        header('Location: ' . url('modules/admin/dispatch.php?tab=' . urlencode($redirectTab)));
+        header('Location: ' . url('admin/dispatch.php?tab=' . urlencode($redirectTab)));
         exit;
     }
     $reason = trim((string) ($_POST['rejection_reason'] ?? ''));
     if (mb_strlen($reason) < 5) {
         setFlash('error', 'Alasan penolakan resmi wajib diisi (minimal 5 karakter).');
-        header('Location: ' . url('modules/admin/dispatch.php?tab=pending'));
+        header('Location: ' . url('admin/dispatch.php?tab=pending'));
         exit;
     }
 
@@ -105,7 +109,7 @@ if ($action === 'reject') {
     addAuditLog($pdo, (int) $currentUser['id'], 'REJECT_LOAN', 'loan', $loanId, "Menolak tiket #{$loan['ticket_code']}. Alasan: {$reason}");
 
     setFlash('success', "Tiket #{$loan['ticket_code']} ditolak dengan alasan transparan dan notifikasi dikirim ke mahasiswa.");
-    header('Location: ' . url('modules/admin/dispatch.php?tab=' . urlencode($redirectTab)));
+    header('Location: ' . url('admin/dispatch.php?tab=' . urlencode($redirectTab)));
     exit;
 }
 
@@ -122,14 +126,14 @@ if ($action === 'offer_alternative') {
     );
     addAuditLog($pdo, (int) $currentUser['id'], 'OFFER_ALTERNATIVE', 'loan', $loanId, "Mengirim tawaran alternatif pada tiket #{$loan['ticket_code']}: {$suggestion}");
     setFlash('success', "Tawaran alternatif dikirim ke peminjam tiket #{$loan['ticket_code']}.");
-    header('Location: ' . url('modules/admin/dispatch.php?tab=pending'));
+    header('Location: ' . url('admin/dispatch.php?tab=pending'));
     exit;
 }
 
 if ($action === 'checkout') {
     if ($loan['status'] !== 'disetujui') {
         setFlash('error', 'Tiket belum berstatus Disetujui / Siap Serah Terima.');
-        header('Location: ' . url('modules/admin/dispatch.php?tab=ready'));
+        header('Location: ' . url('admin/dispatch.php?tab=ready'));
         exit;
     }
 
@@ -137,7 +141,7 @@ if ($action === 'checkout') {
     $expected = strtoupper($loan['ticket_code']);
     if ($verifyCode !== '' && $verifyCode !== $expected && $verifyCode !== $expected . '-STMM') {
         setFlash('error', "Kode tiket verifikasi tidak cocok (harus {$expected}).");
-        header('Location: ' . url('modules/admin/dispatch.php?tab=ready'));
+        header('Location: ' . url('admin/dispatch.php?tab=ready'));
         exit;
     }
 
@@ -153,14 +157,14 @@ if ($action === 'checkout') {
     addAuditLog($pdo, (int) $currentUser['id'], 'CHECKOUT_LOAN', 'loan', $loanId, "Serah terima fisik tiket #{$loan['ticket_code']}.");
 
     setFlash('success', "Checkout fisik tiket #{$loan['ticket_code']} selesai. Status sekarang: Sedang Dipinjam.");
-    header('Location: ' . url('modules/admin/dispatch.php?tab=ready'));
+    header('Location: ' . url('admin/dispatch.php?tab=ready'));
     exit;
 }
 
 if ($action === 'return') {
     if (!in_array($loan['status'], ['dipinjam', 'terlambat'], true)) {
         setFlash('error', 'Hanya tiket berstatus Dipinjam atau Terlambat yang dapat dikembalikan.');
-        header('Location: ' . url('modules/admin/dispatch.php?tab=active'));
+        header('Location: ' . url('admin/dispatch.php?tab=active'));
         exit;
     }
 
@@ -183,11 +187,11 @@ if ($action === 'return') {
     addAuditLog($pdo, (int) $currentUser['id'], 'RETURN_LOAN', 'loan', $loanId, "Pengembalian tiket #{$loan['ticket_code']} diterima. Kondisi: {$condition}");
 
     setFlash('success', "Pengembalian tiket #{$loan['ticket_code']} berhasil dicatat dan stok kembali pulih.");
-    header('Location: ' . url('modules/admin/dispatch.php?tab=active'));
+    header('Location: ' . url('admin/dispatch.php?tab=active'));
     exit;
 }
 
 setFlash('error', 'Aksi admin tidak valid.');
-header('Location: ' . url('modules/admin/dispatch.php'));
+header('Location: ' . url('admin/dispatch.php'));
 exit;
 

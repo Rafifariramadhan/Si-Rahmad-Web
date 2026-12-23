@@ -12,10 +12,10 @@ $activeNav = $activeNav ?? 'siaran';
     <div class="h-16 px-gutter-compact max-w-4xl mx-auto grid grid-cols-4 items-center">
         <?php
         $adminTabs = [
-            ['key' => 'dispatch',  'href' => url('modules/admin/dispatch.php'),  'icon' => 'tune',               'label' => 'Dispatch'],
-            ['key' => 'schedules', 'href' => url('modules/admin/schedules.php'), 'icon' => 'calendar_view_week', 'label' => 'Jadwal On-Air'],
-            ['key' => 'equipment', 'href' => url('modules/admin/equipment.php'), 'icon' => 'inventory_2',        'label' => 'Inventaris Vault'],
-            ['key' => 'audit',     'href' => url('modules/admin/audit.php'),     'icon' => 'fact_check',         'label' => 'Log & Audit'],
+            ['key' => 'dispatch',  'href' => url('admin/dispatch.php'),  'icon' => 'tune',               'label' => 'Dispatch'],
+            ['key' => 'schedules', 'href' => url('admin/schedules.php'), 'icon' => 'calendar_view_week', 'label' => 'Jadwal On-Air'],
+            ['key' => 'equipment', 'href' => url('admin/equipment.php'), 'icon' => 'inventory_2',        'label' => 'Inventaris Vault'],
+            ['key' => 'audit',     'href' => url('admin/audit.php'),     'icon' => 'fact_check',         'label' => 'Log & Audit'],
         ];
         foreach ($adminTabs as $tab):
             $isActive = ($activeNav === $tab['key']);

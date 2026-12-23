@@ -1,4 +1,8 @@
 <?php
+if (!defined('ADMIN_ROUTER_ENTRY')) {
+    http_response_code(403);
+    exit('Akses langsung ditolak. Gunakan portal /admin/.');
+}
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 
@@ -54,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 addAuditLog($pdo, (int) $currentUser['id'], 'CREATE_SCHEDULE', 'schedule', $newId, "Menambahkan jadwal siaran: {$title} ({$day}).");
                 setFlash('success', "Jadwal siaran baru \"{$title}\" berhasil ditambahkan.");
             }
-            header('Location: ' . url('modules/admin/schedules.php'));
+            header('Location: ' . url('admin/schedules.php'));
             exit;
         }
     } elseif ($action === 'delete') {
@@ -62,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pdo->prepare('DELETE FROM broadcast_schedules WHERE id = ?')->execute([$id]);
         addAuditLog($pdo, (int) $currentUser['id'], 'DELETE_SCHEDULE', 'schedule', $id, "Menghapus jadwal siaran ID #{$id}.");
         setFlash('success', 'Jadwal siaran berhasil dihapus.');
-        header('Location: ' . url('modules/admin/schedules.php'));
+        header('Location: ' . url('admin/schedules.php'));
         exit;
     } elseif ($action === 'toggle_onair') {
         $id = (int) ($_POST['id'] ?? 0);
@@ -72,7 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             addAuditLog($pdo, (int) $currentUser['id'], 'STATUS_SCHEDULE', 'schedule', $id, "Mengubah status jadwal #{$id} menjadi {$targetStatus}.");
             setFlash('success', 'Status siaran berhasil diperbarui.');
         }
-        header('Location: ' . url('modules/admin/schedules.php'));
+        header('Location: ' . url('admin/schedules.php'));
         exit;
     }
 }
@@ -200,10 +204,10 @@ include __DIR__ . '/../../includes/header.php';
         <span class="text-xs text-secondary">Halaman <?= $page ?> dari <?= $totalPages ?></span>
         <div class="flex gap-1.5">
             <?php if ($page > 1): ?>
-                <a href="<?= e(url('modules/admin/schedules.php?day=' . urlencode($filterDay) . '&q=' . urlencode($search) . '&page=' . ($page - 1))) ?>" class="px-3 py-1.5 rounded-lg bg-surface-container text-xs font-bold">Prev</a>
+                <a href="<?= e(url('admin/schedules.php?day=' . urlencode($filterDay) . '&q=' . urlencode($search) . '&page=' . ($page - 1))) ?>" class="px-3 py-1.5 rounded-lg bg-surface-container text-xs font-bold">Prev</a>
             <?php endif; ?>
             <?php if ($page < $totalPages): ?>
-                <a href="<?= e(url('modules/admin/schedules.php?day=' . urlencode($filterDay) . '&q=' . urlencode($search) . '&page=' . ($page + 1))) ?>" class="px-3 py-1.5 rounded-lg bg-primary-container text-xs font-bold text-white">Next</a>
+                <a href="<?= e(url('admin/schedules.php?day=' . urlencode($filterDay) . '&q=' . urlencode($search) . '&page=' . ($page + 1))) ?>" class="px-3 py-1.5 rounded-lg bg-primary-container text-xs font-bold text-white">Next</a>
             <?php endif; ?>
         </div>
     </div>

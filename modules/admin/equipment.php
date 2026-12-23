@@ -1,4 +1,8 @@
 <?php
+if (!defined('ADMIN_ROUTER_ENTRY')) {
+    http_response_code(403);
+    exit('Akses langsung ditolak. Gunakan portal /admin/.');
+}
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 
@@ -58,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 addAuditLog($pdo, (int) $currentUser['id'], 'CREATE_EQUIPMENT', 'equipment', $newId, "Menambahkan alat baru: {$name} ({$code}).");
                 setFlash('success', "Alat baru \"{$name}\" berhasil ditambahkan ke Vault.");
             }
-            header('Location: ' . url('modules/admin/equipment.php'));
+            header('Location: ' . url('admin/equipment.php'));
             exit;
         }
     } elseif ($action === 'delete') {
@@ -76,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 setFlash('error', 'Alat memiliki riwayat transaksi historis dan tidak dapat dihapus permanen.');
             }
         }
-        header('Location: ' . url('modules/admin/equipment.php'));
+        header('Location: ' . url('admin/equipment.php'));
         exit;
     }
 }
@@ -188,10 +192,10 @@ include __DIR__ . '/../../includes/header.php';
         <span class="text-xs text-secondary">Halaman <?= $page ?> dari <?= $totalPages ?></span>
         <div class="flex gap-1.5">
             <?php if ($page > 1): ?>
-                <a href="<?= e(url('modules/admin/equipment.php?cat=' . urlencode($catFilter) . '&q=' . urlencode($search) . '&page=' . ($page - 1))) ?>" class="px-3 py-1.5 rounded-lg bg-surface-container text-xs font-bold">Prev</a>
+                <a href="<?= e(url('admin/equipment.php?cat=' . urlencode($catFilter) . '&q=' . urlencode($search) . '&page=' . ($page - 1))) ?>" class="px-3 py-1.5 rounded-lg bg-surface-container text-xs font-bold">Prev</a>
             <?php endif; ?>
             <?php if ($page < $totalPages): ?>
-                <a href="<?= e(url('modules/admin/equipment.php?cat=' . urlencode($catFilter) . '&q=' . urlencode($search) . '&page=' . ($page + 1))) ?>" class="px-3 py-1.5 rounded-lg bg-primary-container text-xs font-bold text-white">Next</a>
+                <a href="<?= e(url('admin/equipment.php?cat=' . urlencode($catFilter) . '&q=' . urlencode($search) . '&page=' . ($page + 1))) ?>" class="px-3 py-1.5 rounded-lg bg-primary-container text-xs font-bold text-white">Next</a>
             <?php endif; ?>
         </div>
     </div>

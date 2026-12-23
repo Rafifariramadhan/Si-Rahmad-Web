@@ -1,4 +1,8 @@
 <?php
+if (!defined('ADMIN_ROUTER_ENTRY')) {
+    http_response_code(403);
+    exit('Akses langsung ditolak. Gunakan portal /admin/.');
+}
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 
@@ -106,7 +110,7 @@ include __DIR__ . '/../../includes/header.php';
                     <span class="material-symbols-outlined text-[18px] text-primary-fixed">verified_user</span>
                     <span class="font-body-sm text-body-sm text-inverse-on-surface font-semibold">Mode Auto-Check Bentrok</span>
                 </div>
-                <form method="post" action="<?= e(url('modules/admin/action.php')) ?>">
+                <form method="post" action="<?= e(url('admin/action.php')) ?>">
                     <?= csrfField() ?>
                     <input type="hidden" name="action" value="toggle_autocheck">
                     <input type="hidden" name="redirect_tab" value="<?= e($tab) ?>">
@@ -122,7 +126,7 @@ include __DIR__ . '/../../includes/header.php';
     <!-- Quick Stat KPIs Grid -->
     <div class="px-margin mb-space-lg">
         <div class="grid grid-cols-3 gap-space-sm">
-            <a href="<?= e(url('modules/admin/dispatch.php?tab=pending')) ?>" class="p-space-md rounded-lg bg-surface-container shadow-sm flex flex-col justify-between relative overflow-hidden hover:ring-2 hover:ring-primary/30 transition-all">
+            <a href="<?= e(url('admin/dispatch.php?tab=pending')) ?>" class="p-space-md rounded-lg bg-surface-container shadow-sm flex flex-col justify-between relative overflow-hidden hover:ring-2 hover:ring-primary/30 transition-all">
                 <div class="flex items-center justify-between">
                     <span class="font-label-md text-[10px] text-secondary font-bold uppercase tracking-wider">Antrean</span>
                     <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
@@ -136,7 +140,7 @@ include __DIR__ . '/../../includes/header.php';
                 </div>
             </a>
 
-            <a href="<?= e(url('modules/admin/dispatch.php?tab=active')) ?>" class="p-space-md rounded-lg bg-surface-container shadow-sm flex flex-col justify-between relative overflow-hidden hover:ring-2 hover:ring-emerald-500/30 transition-all">
+            <a href="<?= e(url('admin/dispatch.php?tab=active')) ?>" class="p-space-md rounded-lg bg-surface-container shadow-sm flex flex-col justify-between relative overflow-hidden hover:ring-2 hover:ring-emerald-500/30 transition-all">
                 <div class="flex items-center justify-between">
                     <span class="font-label-md text-[10px] text-secondary font-bold uppercase tracking-wider">Aktif</span>
                     <span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
@@ -150,7 +154,7 @@ include __DIR__ . '/../../includes/header.php';
                 </div>
             </a>
 
-            <a href="<?= e(url('modules/admin/dispatch.php?tab=pending')) ?>" class="p-space-md rounded-lg bg-surface-container shadow-sm flex flex-col justify-between relative overflow-hidden hover:ring-2 hover:ring-amber-500/30 transition-all">
+            <a href="<?= e(url('admin/dispatch.php?tab=pending')) ?>" class="p-space-md rounded-lg bg-surface-container shadow-sm flex flex-col justify-between relative overflow-hidden hover:ring-2 hover:ring-amber-500/30 transition-all">
                 <div class="flex items-center justify-between">
                     <span class="font-label-md text-[10px] text-secondary font-bold uppercase tracking-wider">Bentrok</span>
                     <span class="w-2 h-2 rounded-full bg-[#f59e0b] <?= $conflictCount > 0 ? 'animate-bounce' : '' ?>"></span>
@@ -168,7 +172,7 @@ include __DIR__ . '/../../includes/header.php';
 
     <!-- Search & Filter Tabs -->
     <div class="px-margin mb-3">
-        <form method="get" action="<?= e(url('modules/admin/dispatch.php')) ?>" class="flex items-center gap-2">
+        <form method="get" action="<?= e(url('admin/dispatch.php')) ?>" class="flex items-center gap-2">
             <input type="hidden" name="tab" value="<?= e($tab) ?>">
             <div class="relative flex-1">
                 <span class="material-symbols-outlined text-[18px] text-secondary absolute left-3 top-2.5">search</span>
@@ -194,7 +198,7 @@ include __DIR__ . '/../../includes/header.php';
                     ? 'bg-primary-container text-on-primary shadow-sm'
                     : 'bg-surface-container text-secondary hover:text-on-surface';
             ?>
-                <a href="<?= e(url('modules/admin/dispatch.php?tab=' . $tKey . ($search !== '' ? '&q=' . urlencode($search) : ''))) ?>"
+                <a href="<?= e(url('admin/dispatch.php?tab=' . $tKey . ($search !== '' ? '&q=' . urlencode($search) : ''))) ?>"
                    class="px-3.5 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors <?= $tCls ?>">
                     <?= e($tLabel) ?>
                 </a>
@@ -344,7 +348,7 @@ include __DIR__ . '/../../includes/header.php';
                                         <span class="material-symbols-outlined text-[18px]">cancel</span>
                                         <span>Tolak &amp; Beri Alasan</span>
                                     </button>
-                                    <form method="post" action="<?= e(url('modules/admin/action.php')) ?>">
+                                    <form method="post" action="<?= e(url('admin/action.php')) ?>">
                                         <?= csrfField() ?>
                                         <input type="hidden" name="action" value="offer_alternative">
                                         <input type="hidden" name="loan_id" value="<?= (int) $tk['id'] ?>">
@@ -361,7 +365,7 @@ include __DIR__ . '/../../includes/header.php';
                                         <span>Terkunci — Bentrok Kuota / Siaran</span>
                                     </button>
                                 <?php else: ?>
-                                    <form method="post" action="<?= e(url('modules/admin/action.php')) ?>">
+                                    <form method="post" action="<?= e(url('admin/action.php')) ?>">
                                         <?= csrfField() ?>
                                         <input type="hidden" name="action" value="approve">
                                         <input type="hidden" name="loan_id" value="<?= (int) $tk['id'] ?>">
@@ -379,7 +383,7 @@ include __DIR__ . '/../../includes/header.php';
                                         class="col-span-1 h-12 rounded-lg bg-surface-container text-secondary font-label-lg text-label-lg font-bold flex items-center justify-center hover:bg-surface-container-high transition-all">
                                     Tolak
                                 </button>
-                                <form method="post" action="<?= e(url('modules/admin/action.php')) ?>" class="col-span-2">
+                                <form method="post" action="<?= e(url('admin/action.php')) ?>" class="col-span-2">
                                     <?= csrfField() ?>
                                     <input type="hidden" name="action" value="approve">
                                     <input type="hidden" name="loan_id" value="<?= (int) $tk['id'] ?>">
@@ -419,10 +423,10 @@ include __DIR__ . '/../../includes/header.php';
                 <span class="text-xs text-secondary">Halaman <?= $page ?> dari <?= $totalPages ?> (<?= $totalTickets ?> tiket)</span>
                 <div class="flex gap-1.5">
                     <?php if ($page > 1): ?>
-                        <a href="<?= e(url('modules/admin/dispatch.php?tab=' . $tab . '&q=' . urlencode($search) . '&page=' . ($page - 1))) ?>" class="px-3 py-1.5 rounded-lg bg-surface-container text-xs font-bold text-on-surface">Prev</a>
+                        <a href="<?= e(url('admin/dispatch.php?tab=' . $tab . '&q=' . urlencode($search) . '&page=' . ($page - 1))) ?>" class="px-3 py-1.5 rounded-lg bg-surface-container text-xs font-bold text-on-surface">Prev</a>
                     <?php endif; ?>
                     <?php if ($page < $totalPages): ?>
-                        <a href="<?= e(url('modules/admin/dispatch.php?tab=' . $tab . '&q=' . urlencode($search) . '&page=' . ($page + 1))) ?>" class="px-3 py-1.5 rounded-lg bg-primary-container text-xs font-bold text-white">Next</a>
+                        <a href="<?= e(url('admin/dispatch.php?tab=' . $tab . '&q=' . urlencode($search) . '&page=' . ($page + 1))) ?>" class="px-3 py-1.5 rounded-lg bg-primary-container text-xs font-bold text-white">Next</a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -441,7 +445,7 @@ include __DIR__ . '/../../includes/header.php';
                 </div>
             </div>
             <a class="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-lowest text-primary font-label-md text-label-md font-bold shadow-sm hover:bg-slate-50"
-               href="<?= e(url('modules/admin/audit.php?export=loans')) ?>">
+               href="<?= e(url('admin/audit.php?export=loans')) ?>">
                 <span>Unduh CSV</span>
                 <span class="material-symbols-outlined text-[14px]">download</span>
             </a>
@@ -451,7 +455,7 @@ include __DIR__ . '/../../includes/header.php';
 
 <!-- Modal Tolak & Beri Alasan (HIDDEN BY DEFAULT!) -->
 <div class="fixed inset-0 z-50 hidden opacity-0 pointer-events-none items-end sm:items-center justify-center p-0 sm:p-4 bg-inverse-surface/80 backdrop-blur-md transition-opacity duration-300" id="rejectModal" role="dialog" aria-modal="true">
-    <form method="post" action="<?= e(url('modules/admin/action.php')) ?>" class="w-full max-w-lg bg-surface-container-lowest rounded-t-2xl sm:rounded-2xl shadow-xl flex flex-col max-h-[90vh] overflow-hidden border border-outline-variant/30">
+    <form method="post" action="<?= e(url('admin/action.php')) ?>" class="w-full max-w-lg bg-surface-container-lowest rounded-t-2xl sm:rounded-2xl shadow-xl flex flex-col max-h-[90vh] overflow-hidden border border-outline-variant/30">
         <?= csrfField() ?>
         <input type="hidden" name="action" value="reject">
         <input type="hidden" name="loan_id" id="rejectLoanId">
@@ -522,7 +526,7 @@ include __DIR__ . '/../../includes/header.php';
 
 <!-- Modal Verifikasi Checkout Fisik -->
 <div id="checkoutModal" class="fixed inset-0 z-50 hidden opacity-0 pointer-events-none items-center justify-center p-4 bg-inverse-surface/80 backdrop-blur-sm">
-    <form method="post" action="<?= e(url('modules/admin/action.php')) ?>" class="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl flex flex-col gap-3 text-on-surface">
+    <form method="post" action="<?= e(url('admin/action.php')) ?>" class="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl flex flex-col gap-3 text-on-surface">
         <?= csrfField() ?>
         <input type="hidden" name="action" value="checkout">
         <input type="hidden" name="loan_id" id="checkoutLoanId">
@@ -543,7 +547,7 @@ include __DIR__ . '/../../includes/header.php';
 
 <!-- Modal Proses Pengembalian Alat -->
 <div id="returnModal" class="fixed inset-0 z-50 hidden opacity-0 pointer-events-none items-center justify-center p-4 bg-inverse-surface/80 backdrop-blur-sm">
-    <form method="post" action="<?= e(url('modules/admin/action.php')) ?>" class="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl flex flex-col gap-3 text-on-surface">
+    <form method="post" action="<?= e(url('admin/action.php')) ?>" class="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl flex flex-col gap-3 text-on-surface">
         <?= csrfField() ?>
         <input type="hidden" name="action" value="return">
         <input type="hidden" name="loan_id" id="returnLoanId">

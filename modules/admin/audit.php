@@ -1,4 +1,8 @@
 <?php
+if (!defined('ADMIN_ROUTER_ENTRY')) {
+    http_response_code(403);
+    exit('Akses langsung ditolak. Gunakan portal /admin/.');
+}
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/helpers.php';
 
@@ -79,11 +83,11 @@ include __DIR__ . '/../../includes/header.php';
             <p class="text-xs text-secondary">Rekam jejak seluruh aktivitas approval, serah terima, dan sinkronisasi spreadsheet.</p>
         </div>
         <div class="flex items-center gap-2">
-            <a href="<?= e(url('modules/admin/audit.php?export=equipment')) ?>" class="h-9 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1">
+            <a href="<?= e(url('admin/audit.php?export=equipment')) ?>" class="h-9 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1">
                 <span class="material-symbols-outlined text-[16px]">download</span>
                 <span>CSV Inventaris</span>
             </a>
-            <a href="<?= e(url('modules/admin/audit.php?export=loans')) ?>" class="h-9 px-3 rounded-lg bg-inverse-surface hover:bg-primary text-white text-xs font-bold flex items-center gap-1">
+            <a href="<?= e(url('admin/audit.php?export=loans')) ?>" class="h-9 px-3 rounded-lg bg-inverse-surface hover:bg-primary text-white text-xs font-bold flex items-center gap-1">
                 <span class="material-symbols-outlined text-[16px]">table_view</span>
                 <span>CSV Peminjaman</span>
             </a>
@@ -122,10 +126,10 @@ include __DIR__ . '/../../includes/header.php';
         <span class="text-xs text-secondary">Halaman <?= $page ?> dari <?= $totalPages ?> (<?= $totalRows ?> entri)</span>
         <div class="flex gap-1.5">
             <?php if ($page > 1): ?>
-                <a href="<?= e(url('modules/admin/audit.php?q=' . urlencode($search) . '&page=' . ($page - 1))) ?>" class="px-3 py-1.5 rounded-lg bg-surface-container text-xs font-bold">Prev</a>
+                <a href="<?= e(url('admin/audit.php?q=' . urlencode($search) . '&page=' . ($page - 1))) ?>" class="px-3 py-1.5 rounded-lg bg-surface-container text-xs font-bold">Prev</a>
             <?php endif; ?>
             <?php if ($page < $totalPages): ?>
-                <a href="<?= e(url('modules/admin/audit.php?q=' . urlencode($search) . '&page=' . ($page + 1))) ?>" class="px-3 py-1.5 rounded-lg bg-primary-container text-xs font-bold text-white">Next</a>
+                <a href="<?= e(url('admin/audit.php?q=' . urlencode($search) . '&page=' . ($page + 1))) ?>" class="px-3 py-1.5 rounded-lg bg-primary-container text-xs font-bold text-white">Next</a>
             <?php endif; ?>
         </div>
     </div>

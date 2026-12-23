@@ -1,0 +1,23 @@
+# Security & routing rules (compatible with XAMPP subfolder & Vercel root domain)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to internal folders & sensitive files
+    RewriteRule ^(config|database|includes|docs|\.git)(/|$) - [F,L,NC]
+    RewriteRule ^modules/admin(/|$) - [F,L,NC]
+    RewriteRule (^|/)(\.env|\.env\.|Dockerfile|docker-compose|\.dockerignore|\.gitignore) - [F,L,NC]
+    RewriteRule \.(sql|md|log|bak|ini|sh|py)$ - [F,L,NC]
+
+    # Optional clean URLs for public student routes (relative targets work on root & subfolder)
+    RewriteRule ^vault/?$ modules/equipment/index.php [L,QSA]
+    RewriteRule ^rahmat/?$ modules/rahmat/index.php [L,QSA]
+    RewriteRule ^pinjam/?$ modules/loans/index.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

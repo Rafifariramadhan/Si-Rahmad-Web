@@ -4,7 +4,7 @@ require_once __DIR__ . '/../../includes/helpers.php';
 
 $currentUser = requireLogin();
 if ($currentUser['role'] === 'admin') {
-    header('Location: ' . url('modules/admin/dispatch.php'));
+    header('Location: ' . url('admin/dispatch.php'));
     exit;
 }
 

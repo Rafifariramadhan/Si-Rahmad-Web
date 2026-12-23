@@ -438,7 +438,7 @@ include __DIR__ . '/../../includes/header.php';
                     <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
                 </button>
             <?php else: ?>
-                <a href="<?= e(url('modules/admin/equipment.php')) ?>"
+                <a href="<?= e(url('admin/equipment.php')) ?>"
                    class="flex-1 h-12 rounded-xl bg-inverse-surface text-white font-label-lg text-label-lg font-bold flex items-center justify-center gap-2">
                     <span>Kelola Unit di Admin Vault</span>
                     <span class="material-symbols-outlined text-[20px]">inventory_2</span>

@@ -4,7 +4,7 @@ require_once __DIR__ . '/includes/helpers.php';
 
 // Jika sudah login, arahkan sesuai role
 if ($existing = currentUser()) {
-    header('Location: ' . ($existing['role'] === 'admin' ? url('modules/admin/dispatch.php') : url('index.php')));
+    header('Location: ' . ($existing['role'] === 'admin' ? url('admin/dispatch.php') : url('index.php')));
     exit;
 }
 
@@ -24,13 +24,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$identifier, $identifier]);
         $user = $stmt->fetch();
 
-        if (!$user || !password_verify($password, $user['password_hash'])) {
+        // Login publik hanya untuk akun Mahasiswa (akun admin wajib masuk lewat /admin/login.php)
+        if (!$user || $user['role'] !== 'mahasiswa' || !password_verify($password, $user['password_hash'])) {
             $errors[] = 'Email/username atau kata sandi tidak sesuai.';
         } else {
             loginUser($user);
-            addAuditLog($pdo, (int) $user['id'], 'LOGIN', 'user', (int) $user['id'], "Pengguna {$user['nama']} ({$user['role']}) masuk ke sistem.");
+            addAuditLog($pdo, (int) $user['id'], 'LOGIN', 'user', (int) $user['id'], "Mahasiswa {$user['nama']} masuk ke portal publik.");
             setFlash('success', 'Selamat datang kembali, ' . $user['nama'] . '!');
-            header('Location: ' . ($user['role'] === 'admin' ? url('modules/admin/dispatch.php') : url('index.php')));
+            header('Location: ' . url('index.php'));
             exit;
         }
     }
@@ -91,7 +92,7 @@ $flashes = consumeFlashes();
         <!-- Login Card -->
         <div class="rounded-2xl bg-[#0e1118] border border-white/10 p-6 shadow-2xl">
             <h2 class="font-headline-md text-headline-md text-white font-bold">Masuk ke Studio Portal</h2>
-            <p class="text-xs text-secondary-fixed-dim mt-1">Gunakan akun Mahasiswa STMM atau Staf Divisi Teknik.</p>
+            <p class="text-xs text-secondary-fixed-dim mt-1">Gunakan akun Mahasiswa STMM untuk melihat jadwal dan meminjam alat.</p>
 
             <form method="post" action="<?= e(url('login.php')) ?>" class="mt-5 flex flex-col gap-4" novalidate>
                 <?= csrfField() ?>
@@ -127,42 +128,7 @@ $flashes = consumeFlashes();
                 <a href="<?= e(url('register.php')) ?>" class="text-xs font-bold text-cyan-300 hover:text-cyan-200 ml-1">Daftar Akun Baru</a>
             </div>
         </div>
-
-        <!-- Demo Accounts Card -->
-        <div class="rounded-2xl bg-[#0b0e14] border border-white/[0.08] p-4 flex flex-col gap-2.5">
-            <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
-                    <span class="material-symbols-outlined text-[15px]">key</span> Akun Demo Pengujian
-                </span>
-                <span class="text-[10px] text-secondary-fixed-dim">Klik untuk isi cepat</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button type="button" onclick="fillDemo('raka@mmtc.ac.id', 'mahasiswa123')" class="text-left p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] transition-colors">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-white">Mahasiswa (Raka)</span>
-                        <span class="w-2 h-2 rounded-full bg-primary-container"></span>
-                    </div>
-                    <div class="text-[11px] text-secondary-fixed-dim mt-0.5 font-mono">raka@mmtc.ac.id</div>
-                    <div class="text-[10px] text-slate-400 font-mono">Pass: mahasiswa123</div>
-                </button>
-                <button type="button" onclick="fillDemo('nadya@mmtc.ac.id', 'admin123')" class="text-left p-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] transition-colors">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-white">Admin Staf (Nadya)</span>
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    </div>
-                    <div class="text-[11px] text-secondary-fixed-dim mt-0.5 font-mono">nadya@mmtc.ac.id</div>
-                    <div class="text-[10px] text-slate-400 font-mono">Pass: admin123</div>
-                </button>
-            </div>
-        </div>
     </div>
-
-    <script>
-        function fillDemo(email, pass) {
-            document.getElementById('identifier').value = email;
-            document.getElementById('password').value = pass;
-        }
-    </script>
 </body>
 </html>
 

@@ -3,7 +3,7 @@ require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/helpers.php';
 
 if ($existing = currentUser()) {
-    header('Location: ' . ($existing['role'] === 'admin' ? url('modules/admin/dispatch.php') : url('index.php')));
+    header('Location: ' . ($existing['role'] === 'admin' ? url('admin/dispatch.php') : url('index.php')));
     exit;
 }
 

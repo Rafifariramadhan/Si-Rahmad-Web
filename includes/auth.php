@@ -6,10 +6,13 @@ require_once __DIR__ . '/../config/database.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.use_strict_mode', '1');
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
     session_set_cookie_params([
         'lifetime' => 0,
         'path' => BASE_URL !== '' ? BASE_URL : '/',
         'httponly' => true,
+        'secure' => $isHttps,
         'samesite' => 'Lax',
     ]);
     session_start();
@@ -96,11 +99,23 @@ function requireLogin(): array
 
 /**
  * Memastikan pengguna memiliki role yang diizinkan, jika tidak kirim 403 Forbidden.
+ * Route khusus admin yang belum login diarahkan ke /admin/login.php (terpisah dari login publik).
  */
 function requireRole(string|array $allowedRoles): array
 {
-    $user = requireLogin();
     $roles = is_array($allowedRoles) ? $allowedRoles : [$allowedRoles];
+    $user = currentUser();
+    if (!$user) {
+        $isAdminOnly = (count($roles) === 1 && $roles[0] === 'admin');
+        $_SESSION['flash_messages'][] = [
+            'type' => 'warning',
+            'text' => $isAdminOnly
+                ? 'Silakan masuk melalui portal staf Divisi Teknik.'
+                : 'Silakan masuk terlebih dahulu untuk mengakses Portal MMTC Radio.',
+        ];
+        header('Location: ' . BASE_URL . ($isAdminOnly ? '/admin/login.php' : '/login.php'));
+        exit;
+    }
 
     if (!in_array($user['role'], $roles, true)) {
         http_response_code(403);
@@ -118,7 +133,7 @@ function renderForbiddenPage(array $user, array $roles): void
 {
     $roleLabel = $user['role'] === 'admin' ? 'Staf Teknik' : 'Mahasiswa';
     $homeUrl = $user['role'] === 'admin'
-        ? BASE_URL . '/modules/admin/dispatch.php'
+        ? BASE_URL . '/admin/dispatch.php'
         : BASE_URL . '/index.php';
     ?>
     <!DOCTYPE html>

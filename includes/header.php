@@ -89,7 +89,7 @@ $bodyClass = $isDark
 <header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.06)] border-b border-slate-200/80">
     <div class="h-16 px-margin max-w-6xl mx-auto flex items-center justify-between gap-space-sm">
         <div class="flex items-center gap-3 min-w-0 flex-1">
-            <a href="<?= e(url('modules/admin/dispatch.php')) ?>" class="shrink-0">
+            <a href="<?= e(url('admin/dispatch.php')) ?>" class="shrink-0">
                 <img src="<?= e(url('assets/img/logo-mmtc.svg')) ?>" alt="MMTC Radio" class="h-9 w-9 rounded-lg object-contain">
             </a>
             <div class="flex flex-col min-w-0">
@@ -111,7 +111,7 @@ $bodyClass = $isDark
                 <span class="material-symbols-outlined text-[16px]">podcasts</span>
                 <span>Portal Publik</span>
             </a>
-            <a href="<?= e(url('modules/admin/dispatch.php?tab=pending')) ?>" aria-label="Notifikasi Antrean" class="relative w-10 h-10 flex items-center justify-center rounded-lg text-secondary hover:bg-surface-container-low transition-colors">
+            <a href="<?= e(url('admin/dispatch.php?tab=pending')) ?>" aria-label="Notifikasi Antrean" class="relative w-10 h-10 flex items-center justify-center rounded-lg text-secondary hover:bg-surface-container-low transition-colors">
                 <span class="material-symbols-outlined text-[22px]">notifications</span>
                 <?php if ($unreadNotifCount > 0): ?>
                     <span class="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-primary-container text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-white"><?= $unreadNotifCount ?></span>
@@ -146,7 +146,7 @@ $bodyClass = $isDark
         <div class="flex items-center gap-space-sm shrink-0">
             <?php if ($currentUser): ?>
                 <?php if ($currentUser['role'] === 'admin'): ?>
-                    <a href="<?= e(url('modules/admin/dispatch.php')) ?>" class="min-h-[40px] px-3 py-1.5 rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center gap-1.5 transition-all hover:bg-primary-container/30">
+                    <a href="<?= e(url('admin/dispatch.php')) ?>" class="min-h-[40px] px-3 py-1.5 rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center gap-1.5 transition-all hover:bg-primary-container/30">
                         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                         <span class="font-label-md text-label-md text-white font-semibold tracking-wide uppercase">Panel Admin</span>
                     </a>
