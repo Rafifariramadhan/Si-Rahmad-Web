@@ -10,6 +10,10 @@ Options -Indexes
     RewriteRule (^|/)(\.env|\.env\.|Dockerfile|docker-compose|\.dockerignore|\.gitignore) - [F,L,NC]
     RewriteRule \.(sql|md|log|bak|ini|sh|py)$ - [F,L,NC]
 
+    # Ensure /admin without trailing slash stays on HTTPS behind reverse proxies (Vercel)
+    RewriteCond %{HTTP:X-Forwarded-Proto} =https [NC]
+    RewriteRule ^admin$ https://%{HTTP_HOST}%{REQUEST_URI}/ [R=301,L]
+
     # Optional clean URLs for public student routes (relative targets work on root & subfolder)
     RewriteRule ^favicon\.ico$ assets/img/logo-mmtc.svg [L]
     RewriteRule ^apple-touch-icon(-precomposed)?\.png$ assets/img/logo-mmtc.svg [L]
