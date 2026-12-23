@@ -1,12 +1,13 @@
 <?php
+define('ADMIN_ROUTER_ENTRY', true);
+header('X-Robots-Tag: noindex, nofollow, noarchive');
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/helpers.php';
 
-$user = currentUser();
-if ($user && $user['role'] === 'admin') {
-    header('Location: ' . url('admin/dispatch.php'));
-    exit;
-}
+$currentUser = requireRole('admin');
+$pdo = getDB();
 
-header('Location: ' . url('admin/login.php'));
-exit;
+require_once __DIR__ . '/../modules/admin/users_handler.php';
+$accountData = handleAdminAccountRequest($pdo, $currentUser);
+
+require __DIR__ . '/../modules/admin/dispatch.php';

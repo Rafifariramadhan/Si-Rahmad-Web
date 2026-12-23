@@ -10,6 +10,11 @@ $currentUser = requireRole('admin');
 $pdo = getDB();
 syncLoanLifecycleAlerts($pdo);
 
+if (!isset($accountData)) {
+    require_once __DIR__ . '/users_handler.php';
+    $accountData = handleAdminAccountRequest($pdo, $currentUser);
+}
+
 $autoCheck = $_SESSION['auto_check_conflict'] ?? true;
 $tab = $_GET['tab'] ?? 'pending';
 if (!in_array($tab, ['pending', 'ready', 'active', 'all'], true)) {
@@ -110,15 +115,21 @@ include __DIR__ . '/../../includes/header.php';
                     <span class="material-symbols-outlined text-[18px] text-primary-fixed">verified_user</span>
                     <span class="font-body-sm text-body-sm text-inverse-on-surface font-semibold">Mode Auto-Check Bentrok</span>
                 </div>
-                <form method="post" action="<?= e(url('admin/action.php')) ?>">
-                    <?= csrfField() ?>
-                    <input type="hidden" name="action" value="toggle_autocheck">
-                    <input type="hidden" name="redirect_tab" value="<?= e($tab) ?>">
-                    <button type="submit" class="flex items-center gap-1.5 px-3 py-1 rounded-full transition-all <?= $autoCheck ? 'bg-[#10b981]/20 text-[#10b981]' : 'bg-white/10 text-slate-300' ?>">
-                        <span class="w-1.5 h-1.5 rounded-full <?= $autoCheck ? 'bg-[#10b981]' : 'bg-slate-400' ?>"></span>
-                        <span class="font-label-md text-label-md uppercase font-bold"><?= $autoCheck ? 'AKTIF' : 'NON-AKTIF' ?></span>
-                    </button>
-                </form>
+                <div class="flex items-center gap-2">
+                    <a href="#akun" class="flex items-center gap-1 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white font-label-md text-label-md font-bold transition-all">
+                        <span class="material-symbols-outlined text-[16px]">manage_accounts</span>
+                        <span>Menu Akun</span>
+                    </a>
+                    <form method="post" action="<?= e(url('admin/action.php')) ?>">
+                        <?= csrfField() ?>
+                        <input type="hidden" name="action" value="toggle_autocheck">
+                        <input type="hidden" name="redirect_tab" value="<?= e($tab) ?>">
+                        <button type="submit" class="flex items-center gap-1.5 px-3 py-1 rounded-full transition-all <?= $autoCheck ? 'bg-[#10b981]/20 text-[#10b981]' : 'bg-white/10 text-slate-300' ?>">
+                            <span class="w-1.5 h-1.5 rounded-full <?= $autoCheck ? 'bg-[#10b981]' : 'bg-slate-400' ?>"></span>
+                            <span class="font-label-md text-label-md uppercase font-bold"><?= $autoCheck ? 'AKTIF' : 'NON-AKTIF' ?></span>
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -441,7 +452,7 @@ include __DIR__ . '/../../includes/header.php';
                 <span class="material-symbols-outlined text-[20px] text-[#10b981] shrink-0">table_chart</span>
                 <div class="min-w-0">
                     <p class="font-body-sm text-[11px] text-on-surface font-semibold truncate">MMTC_Radio_Inventory_Master.csv</p>
-                    <p class="font-body-sm text-[10px] text-secondary truncate">Tersambung Real-time MySQL • Audit log terekam permanen</p>
+                    <p class="font-body-sm text-[10px] text-secondary truncate">Tersambung Real-time Database • Audit log terekam permanen</p>
                 </div>
             </div>
             <a class="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-lowest text-primary font-label-md text-label-md font-bold shadow-sm hover:bg-slate-50"
@@ -451,6 +462,8 @@ include __DIR__ . '/../../includes/header.php';
             </a>
         </div>
     </div>
+
+    <?php include __DIR__ . '/users_panel.php'; ?>
 </div>
 
 <!-- Modal Tolak & Beri Alasan (HIDDEN BY DEFAULT!) -->

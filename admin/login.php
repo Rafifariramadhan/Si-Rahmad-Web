@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             loginUser($user);
             addAuditLog($pdo, (int) $user['id'], 'ADMIN_LOGIN', 'user', (int) $user['id'], "Staf admin {$user['nama']} masuk melalui portal /admin/.");
             setFlash('success', 'Selamat bertugas, ' . $user['nama'] . '.');
-            header('Location: ' . url('admin/dispatch.php'));
+            header('Location: ' . url('admin/'));
             exit;
         }
     }

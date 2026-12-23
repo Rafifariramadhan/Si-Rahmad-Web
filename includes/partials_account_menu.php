@@ -15,9 +15,13 @@ $itemHoverClass = $isAdminLayout ? 'hover:bg-slate-100 text-slate-700' : 'hover:
     </div>
     <div class="flex flex-col gap-1">
         <?php if ($currentUser['role'] === 'admin'): ?>
-            <a href="<?= e(url('admin/dispatch.php')) ?>" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold <?= $itemHoverClass ?>">
+            <a href="<?= e(url('admin/')) ?>" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold <?= $itemHoverClass ?>">
                 <span class="material-symbols-outlined text-[18px] text-primary-container">tune</span>
                 <span>Dispatch &amp; Approval Deck</span>
+            </a>
+            <a href="<?= e(url('admin/#akun')) ?>" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold <?= $itemHoverClass ?>">
+                <span class="material-symbols-outlined text-[18px] text-emerald-500">manage_accounts</span>
+                <span>Kelola Akun</span>
             </a>
             <a href="<?= e(url('index.php')) ?>" class="flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold <?= $itemHoverClass ?>">
                 <span class="material-symbols-outlined text-[18px] text-cyan-400">podcasts</span>

@@ -16,7 +16,7 @@ $activeNav = $activeNav ?? 'siaran';
             ['key' => 'schedules', 'href' => url('admin/schedules.php'), 'icon' => 'calendar_view_week', 'label' => 'Jadwal'],
             ['key' => 'equipment', 'href' => url('admin/equipment.php'), 'icon' => 'inventory_2',        'label' => 'Vault'],
             ['key' => 'audit',     'href' => url('admin/audit.php'),     'icon' => 'fact_check',         'label' => 'Audit'],
-            ['key' => 'users',     'href' => url('admin/users.php'),     'icon' => 'manage_accounts',    'label' => 'Akun'],
+            ['key' => 'users',     'href' => url('admin/#akun'),         'icon' => 'manage_accounts',    'label' => 'Akun'],
         ];
         foreach ($adminTabs as $tab):
             $isActive = ($activeNav === $tab['key']);

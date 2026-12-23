@@ -1,4 +1,7 @@
 <?php
-define('ADMIN_ROUTER_ENTRY', true);
+require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/helpers.php';
+
 header('X-Robots-Tag: noindex, nofollow, noarchive');
-require __DIR__ . '/../modules/admin/users.php';
+header('Location: ' . url('admin/#akun'), true, 302);
+exit;
