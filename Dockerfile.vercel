@@ -4,8 +4,9 @@ FROM php:8.2-apache
 RUN docker-php-ext-install pdo pdo_mysql \
     && a2enmod rewrite headers
 
-# Configure AllowOverride All so .htaccess rules (e.g., uploads/.htaccess) are enforced
-RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+# Configure AllowOverride All so .htaccess rules are enforced and silence AH00558 notice
+RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
+    && echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
 # Send PHP error logs to stderr for Vercel Runtime Logs and hide raw errors from users
 RUN printf "display_errors=Off\nlog_errors=On\nerror_log=/dev/stderr\nupload_max_filesize=2M\npost_max_size=4M\nsession.save_path=/tmp\n" > /usr/local/etc/php/conf.d/vercel.ini

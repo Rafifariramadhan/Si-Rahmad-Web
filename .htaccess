@@ -11,6 +11,8 @@ Options -Indexes
     RewriteRule \.(sql|md|log|bak|ini|sh|py)$ - [F,L,NC]
 
     # Optional clean URLs for public student routes (relative targets work on root & subfolder)
+    RewriteRule ^favicon\.ico$ assets/img/logo-mmtc.svg [L]
+    RewriteRule ^apple-touch-icon(-precomposed)?\.png$ assets/img/logo-mmtc.svg [L]
     RewriteRule ^vault/?$ modules/equipment/index.php [L,QSA]
     RewriteRule ^rahmat/?$ modules/rahmat/index.php [L,QSA]
     RewriteRule ^pinjam/?$ modules/loans/index.php [L,QSA]

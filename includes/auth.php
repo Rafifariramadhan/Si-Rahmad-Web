@@ -172,13 +172,31 @@ function renderForbiddenPage(array $user, array $roles): void
 
 /**
  * Menghasilkan dan mengambil token CSRF sesi saat ini.
+ * Disimpan di $_SESSION sekaligus cookie HttpOnly/SameSite=Lax agar tetap valid
+ * pada container stateless (mis. Vercel) ketika instance berganti di antara GET dan POST.
  */
 function csrfToken(): string
 {
-    if (empty($_SESSION['csrf_token'])) {
-        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    $token = $_SESSION['csrf_token'] ?? ($_COOKIE['sirahmat_csrf'] ?? '');
+    if (!is_string($token) || !preg_match('/^[a-f0-9]{64}$/', $token)) {
+        $token = bin2hex(random_bytes(32));
     }
-    return $_SESSION['csrf_token'];
+
+    $_SESSION['csrf_token'] = $token;
+
+    if (!headers_sent() && (($_COOKIE['sirahmat_csrf'] ?? '') !== $token)) {
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https');
+        setcookie('sirahmat_csrf', $token, [
+            'expires' => 0,
+            'path' => BASE_URL !== '' ? BASE_URL : '/',
+            'httponly' => true,
+            'secure' => $isHttps,
+            'samesite' => 'Lax',
+        ]);
+    }
+
+    return $token;
 }
 
 /**
@@ -195,14 +213,27 @@ function csrfField(): string
 function verifyCsrf(?string $token = null): bool
 {
     $submitted = $token ?? ($_POST['csrf_token'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? ''));
-    if (empty($_SESSION['csrf_token']) || !is_string($submitted) || $submitted === '') {
+    if (!is_string($submitted) || $submitted === '') {
         return false;
     }
-    return hash_equals($_SESSION['csrf_token'], $submitted);
+
+    $sessionToken = $_SESSION['csrf_token'] ?? '';
+    if (is_string($sessionToken) && $sessionToken !== '' && hash_equals($sessionToken, $submitted)) {
+        return true;
+    }
+
+    // Fallback double-submit cookie (aman: HttpOnly + SameSite=Lax + hash_equals)
+    $cookieToken = $_COOKIE['sirahmat_csrf'] ?? '';
+    if (is_string($cookieToken) && preg_match('/^[a-f0-9]{64}$/', $cookieToken) && hash_equals($cookieToken, $submitted)) {
+        $_SESSION['csrf_token'] = $cookieToken;
+        return true;
+    }
+
+    return false;
 }
 
 /**
- * Memaksa verifikasi CSRF atau hentikan dengan HTTP 403.
+ * Memaksa verifikasi CSRF atau hentikan dengan HTTP 403 (HTML ter-style, bukan layar putih).
  */
 function requireValidCsrf(bool $json = false): void
 {
@@ -211,9 +242,33 @@ function requireValidCsrf(bool $json = false): void
         if ($json) {
             header('Content-Type: application/json; charset=utf-8');
             echo json_encode(['ok' => false, 'message' => 'Token keamanan (CSRF) tidak valid atau kedaluwarsa. Muat ulang halaman.']);
-        } else {
-            exit('Token keamanan (CSRF) tidak valid. Silakan kembali dan muat ulang halaman.');
+            exit;
         }
+        $retryUrl = htmlspecialchars($_SERVER['REQUEST_URI'] ?? (BASE_URL . '/login.php'), ENT_QUOTES, 'UTF-8');
+        ?>
+        <!DOCTYPE html>
+        <html class="dark" lang="id">
+        <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Sesi Form Kedaluwarsa — SiRahmat</title>
+            <link rel="icon" type="image/svg+xml" href="<?= htmlspecialchars(BASE_URL . '/assets/img/logo-mmtc.svg', ENT_QUOTES, 'UTF-8') ?>">
+            <script src="<?= htmlspecialchars(BASE_URL . '/assets/js/tailwindcss.js', ENT_QUOTES, 'UTF-8') ?>"></script>
+        </head>
+        <body class="bg-[#000000] text-white min-h-screen flex items-center justify-center p-4">
+            <div class="max-w-md w-full rounded-2xl bg-[#10141e] border border-amber-500/30 p-6 text-center shadow-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Error 403 • Validasi Form</span>
+                <h1 class="text-xl font-bold text-white mt-1">Token Keamanan Kedaluwarsa</h1>
+                <p class="text-sm text-slate-300 mt-2">
+                    Sesi formulir Anda tidak cocok atau sudah diperbarui. Silakan muat ulang halaman lalu kirim kembali.
+                </p>
+                <a href="<?= $retryUrl ?>" class="mt-5 inline-flex w-full items-center justify-center py-3 rounded-xl bg-[#e11d48] hover:bg-[#b80035] text-white font-semibold text-sm transition-colors">
+                    Muat Ulang Halaman
+                </a>
+            </div>
+        </body>
+        </html>
+        <?php
         exit;
     }
 }

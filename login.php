@@ -45,6 +45,8 @@ $flashes = consumeFlashes();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk — SiRahmat MMTC Radio 107.7 FM</title>
+    <link rel="icon" type="image/svg+xml" href="<?= e(url('assets/img/logo-mmtc.svg')) ?>">
+    <link rel="apple-touch-icon" href="<?= e(url('assets/img/logo-mmtc.svg')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/google-fonts.css')) ?>">
     <link rel="stylesheet" href="<?= e(url('assets/css/material-symbols.css')) ?>">
     <script src="<?= e(url('assets/js/tailwindcss.js')) ?>"></script>
