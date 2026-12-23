@@ -1,0 +1,70 @@
+@layer base {
+  html, body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+}
+
+.no-scrollbar::-webkit-scrollbar,
+::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Fill icon active */
+.icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Dark-mode elevated broadcast surface helper (for SCR-05 contrast fix & hairline border) */
+.dark-card {
+  background-color: #10141e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.dark-card-elevated {
+  background-color: #141925;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+.hairline-border {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Tabular numbers */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Equalizer animation */
+@keyframes eqPulse {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 0.8s ease-in-out infinite;
+}
+.eq-bar:nth-child(2) { animation-duration: 0.55s; animation-delay: 0.1s; }
+.eq-bar:nth-child(3) { animation-duration: 0.95s; animation-delay: 0.2s; }
+.eq-bar:nth-child(4) { animation-duration: 0.65s; animation-delay: 0.15s; }
+.eq-bar:nth-child(5) { animation-duration: 0.85s; animation-delay: 0.05s; }
+
+/* Responsive desktop app container so mobile-first Stitch UI shines cleanly on desktop too */
+@media (min-width: 768px) {
+  .desktop-shell-container {
+    max-width: 1024px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+

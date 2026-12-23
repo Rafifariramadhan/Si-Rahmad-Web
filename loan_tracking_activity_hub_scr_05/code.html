@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#000000;color:#ebf1ff;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"primary-fixed":"#ffdada","on-error":"#ffffff","on-tertiary":"#ffffff","inverse-on-surface":"#ebf1ff","on-secondary-container":"#5c647a","secondary":"#565e74","inverse-surface":"#233144","surface-container-highest":"#d5e3fd","primary":"#b80035","outline-variant":"#e5bdbe","secondary-container":"#dae2fd","surface-container-lowest":"#ffffff","error":"#ba1a1a","primary-container":"#e11d48","surface-bright":"#f8f9ff","secondary-fixed":"#dae2fd","surface-dim":"#ccdbf4","on-tertiary-fixed":"#2a1700","surface-tint":"#be0037","secondary-fixed-dim":"#bec6e0","on-secondary-fixed":"#131b2e","on-primary":"#ffffff","tertiary-container":"#a36700","on-secondary-fixed-variant":"#3f465c","on-error-container":"#93000a","on-tertiary-fixed-variant":"#653e00","background":"#f8f9ff","on-surface-variant":"#5c3f40","on-primary-fixed-variant":"#920028","on-secondary":"#ffffff","tertiary-fixed":"#ffddb8","tertiary-fixed-dim":"#ffb95f","outline":"#906f70","surface-container-high":"#dde9ff","surface-variant":"#d5e3fd","primary-fixed-dim":"#ffb3b6","surface":"#f8f9ff","tertiary":"#815100","on-surface":"#0d1c2f","surface-container":"#e6eeff","on-primary-fixed":"#40000c","error-container":"#ffdad6","on-tertiary-container":"#fffaf9","inverse-primary":"#ffb3b6","on-primary-container":"#fffaf9","on-background":"#0d1c2f","surface-container-low":"#eff4ff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xs":"0.25rem","margin-expanded":"1.5rem",gutter:"1rem",margin:"1rem","space-lg":"1rem","space-xl":"1.5rem","space-sm":"0.5rem","gutter-compact":"0.5rem","space-md":"0.75rem"},fontFamily:{"headline-xl-mobile":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"label-lg":["Inter"],"headline-xl":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"label-md":["Inter"],"label-numeric":["Inter"],"headline-md":["Plus Jakarta Sans"],"title-sm":["Plus Jakarta Sans"]},fontSize:{"headline-xl-mobile":["28px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"800"}],"headline-lg":["28px",{lineHeight:"36px",letterSpacing:"-0.02em",fontWeight:"700"}],"headline-lg-mobile":["22px",{lineHeight:"28px",letterSpacing:"-0.01em",fontWeight:"700"}],"body-lg":["16px",{lineHeight:"24px",letterSpacing:"0em",fontWeight:"400"}],"label-lg":["14px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"600"}],"headline-xl":["36px",{lineHeight:"44px",letterSpacing:"-0.03em",fontWeight:"800"}],"body-md":["14px",{lineHeight:"20px",letterSpacing:"0em",fontWeight:"400"}],"body-sm":["12px",{lineHeight:"16px",letterSpacing:"0.01em",fontWeight:"400"}],"label-md":["11px",{lineHeight:"14px",letterSpacing:"0.05em",fontWeight:"700"}],"label-numeric":["13px",{lineHeight:"16px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-md":["20px",{lineHeight:"26px",letterSpacing:"-0.01em",fontWeight:"700"}],"title-sm":["16px",{lineHeight:"22px",letterSpacing:"0em",fontWeight:"600"}]}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-[#000000] text-inverse-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 pt-safe bg-[#0A0A0A]/90 backdrop-blur-xl shadow-[0_1px_12px_rgba(0,0,0,0.5)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="MMTC Radio Monogram Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDK3g5GDaU7EdU9baL2htV_h9yWuqvKRfQc9YAYUltwX6DY3JvJaAECCATswRPOFEuHCS_JU0s0_nbr0_lkX7o6OP68lckBcz6ONYlDYBt93seATz9rfls4bnb5Wfud6fTHG_pDaj_hP2b6JeLfJDQfGtoOc2nrciK9QsZQwYA8ijrilMIl2X-U6YCLATlw9G2IQKxFpwj7bsnBXTGDW7Gqw4wMuyotqOQKcVHwqd9P"/><div class="flex flex-col justify-center"><div class="flex items-center gap-1.5"><span class="font-headline-md text-headline-md tracking-tight font-bold text-white leading-tight">MMTC RADIO</span><span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span></div><span class="font-label-md text-label-md uppercase tracking-wider text-secondary-fixed-dim leading-none">107.7 FM STMM</span></div></div><div class="flex items-center gap-space-sm"><button class="min-h-[44px] px-2.5 py-1.5 rounded-full bg-inverse-surface/80 flex items-center gap-1.5 transition-all hover:bg-inverse-surface" type="button"><span class="w-2 h-2 rounded-full bg-primary-container shadow-[0_0_8px_rgba(225,29,72,0.8)]"></span><span class="font-label-md text-label-md text-inverse-on-surface font-semibold tracking-wide uppercase">Mahasiswa</span></button><div class="relative flex items-center justify-center min-w-[44px] min-h-[44px]"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-white/10" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmOZHhQKYdwNxyuCqw03Rav8bVnLmvSM5MEx2cFMuBXcrB1qP9IzCNteWdHz28A7kkb1wMZSwO_Q56p9b7gM38k8p7g79iFEAjgmvz-bSIlc1W9KYEQM2NoQxvvVvLnUoWwzuxFFEXeRYWL1skIMUtX3HGjWpxKXfZBS1eo7UyxkywANu9HD2vi8MzmOyRZqVZYXBI2hLCfNhJOuWn_8dq9amfQ6TvuuLuoqO0xBs"/><span class="absolute top-2 right-2 w-2 h-2 bg-emerald-500 rounded-full ring-2 ring-[#0A0A0A]"></span></div></div></div></header><main class="flex-1 w-full bg-[#000000] pt-16 pb-24 min-h-screen overflow-x-hidden"><div class="flex flex-col w-full text-inverse-on-surface pb-12">
+<!-- Top Broadcast Telemetry Header -->
+<div class="px-margin pt-2 pb-4 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-container/20 text-primary-container">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+</span>
+<span class="font-label-md text-label-md tracking-wider uppercase text-secondary-fixed-dim">Vault Logistics Core</span>
+</div>
+<!-- Live Sync Telemetry Badge -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-high/40">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+<span class="font-label-md text-label-md text-emerald-300">Live Sync GSheets</span>
+</div>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-white">Pelacakan &amp; Aktivitas</h1>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim mt-0.5">Pantau siklus sirkulasi unit peminjaman studio &amp; lab</p>
+</div>
+</div>
+<!-- Segmented Control Tabs (Pill style) -->
+<div class="mt-3 p-1 rounded-xl bg-surface-container-high/60 flex items-center justify-between gap-1 shadow-sm" role="tablist">
+<button class="flex-1 py-2 px-2 rounded-lg bg-primary-container text-white font-label-md text-label-md tracking-tight flex items-center justify-center gap-1 transition-all shadow-[0_0_12px_rgba(225,29,72,0.4)]" id="tab-btn-active" onclick="switchTab('active')">
+<span>Pengajuan Aktif</span>
+<span class="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-bold">2</span>
+</button>
+<button class="flex-1 py-2 px-2 rounded-lg text-secondary-fixed-dim hover:text-white font-label-md text-label-md tracking-tight flex items-center justify-center gap-1 transition-all" id="tab-btn-history" onclick="switchTab('history')">
+<span>Riwayat</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container/50 text-[10px] font-bold">5</span>
+</button>
+<button class="flex-1 py-2 px-2 rounded-lg text-secondary-fixed-dim hover:text-white font-label-md text-label-md tracking-tight flex items-center justify-center gap-1 transition-all" id="tab-btn-declined" onclick="switchTab('declined')">
+<span>Ditolak</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container/50 text-[10px] font-bold">1</span>
+</button>
+</div>
+</div>
+<div class="px-margin flex flex-col gap-4">
+<!-- Section: Urgent Handover / Active Checkouts -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary-fixed-dim font-bold">Alat Di Tangan Anda</span>
+<span class="font-label-md text-label-md text-primary-container flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"></span> Wajib Dikembalikan
+        </span>
+</div>
+<!-- TIKET 1: SEDANG DIPINJAM (Urgent Tally Card) -->
+<div class="rounded-xl bg-surface-container-high/70 p-4 shadow-xl relative overflow-hidden flex flex-col gap-3.5">
+<!-- Ambient On-Air Radiancy Strip -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-container via-amber-400 to-primary-container"></div>
+<!-- Ticket Meta Header -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-label-numeric text-label-numeric text-secondary-fixed-dim tracking-wide font-mono">#MMTC-2024-0812</span>
+<span class="font-body-sm text-body-sm text-secondary-fixed-dim flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-emerald-400">verified</span> Disetujui Divisi Teknik
+            </span>
+</div>
+<!-- Status Pill -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/15 text-primary-container shadow-[0_0_10px_rgba(225,29,72,0.25)]">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-ping"></span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-wider">Sedang Dipinjam</span>
+</div>
+</div>
+<!-- Tool Showcase & Spec -->
+<div class="flex items-center gap-3 bg-surface-container/50 p-2.5 rounded-lg">
+<div class="w-16 h-16 rounded-lg bg-surface-container-highest/20 overflow-hidden flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="Close up cinematic shot of Rode Wireless GO II Dual wireless transmitter microphone receiver set resting on matte broadcast desk with soft red studio indicator light reflections." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgfg0JoEzqrAcKYWBRkp9OSsfhmnp2sQF_ubr-nVdGImg19tIZJzjJTGU2iXBGlqZnvcJibM-ZdZbdltYXyWTh3LP5sespIg4OK1kRFx6zf6i7ZNmMafgLPAPG5ci-FSHyR_T4_ONNf5KTTeaU-jg7WzowNVhpYaHqd8fhQNL4nABXLrEpcajSJJpkXyBHo6vUyFiAChCECQL40nYQe0UgHPR1WjCMp28BCaVW_eA"/>
+<span class="absolute bottom-1 right-1 px-1 py-0.5 rounded bg-black/80 font-label-md text-[9px] text-white font-mono">2 TX/RX</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="font-title-sm text-title-sm font-bold text-white truncate">Rode Wireless GO II Dual Mic</div>
+<div class="font-body-sm text-body-sm text-secondary-fixed-dim truncate">Feature Dokumenter Radio • Raka Adhitya</div>
+<div class="font-label-numeric text-[11px] text-secondary-fixed-dim font-mono mt-0.5">NIM: 22/MMTC/04812</div>
+</div>
+</div>
+<!-- Return Countdown Timer Alert Box -->
+<div class="rounded-lg bg-amber-500/10 p-3 flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-300">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-amber-200 font-bold uppercase tracking-wide">Batas Waktu Pengembalian</div>
+<div class="font-headline-md text-headline-md font-extrabold text-amber-100 font-mono tracking-tight" id="countdown-timer">03 Jam 45 Menit</div>
+</div>
+</div>
+<div class="text-right">
+<div class="font-label-numeric text-label-numeric text-white font-semibold">17:00 WIB</div>
+<div class="font-body-sm text-[10px] text-amber-200/80">Vault Lab Radio STMM</div>
+</div>
+</div>
+<!-- 4-Stage Stepper Lifecycle Tracker -->
+<div class="pt-1 pb-1">
+<div class="flex items-center justify-between text-center relative">
+<!-- Continuous Track Bar -->
+<div class="absolute top-3 left-4 right-4 h-0.5 bg-surface-container -z-0">
+<div class="h-full bg-gradient-to-r from-emerald-500 via-emerald-400 to-primary-container" style="width: 72%;"></div>
+</div>
+<!-- Stage 1: Diajukan -->
+<div class="flex flex-col items-center gap-1 z-10 w-1/4">
+<div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-label-md text-[10px] font-bold text-white">Diajukan</span>
+<span class="font-label-numeric text-[9px] text-secondary-fixed-dim">24 Okt 10:15</span>
+</div>
+<!-- Stage 2: Disetujui -->
+<div class="flex flex-col items-center gap-1 z-10 w-1/4">
+<div class="w-6 h-6 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<span class="font-label-md text-[10px] font-bold text-white">Disetujui</span>
+<span class="font-label-numeric text-[9px] text-secondary-fixed-dim">24 Okt 10:30</span>
+</div>
+<!-- Stage 3: Dipinjam (Active Live) -->
+<div class="flex flex-col items-center gap-1 z-10 w-1/4">
+<div class="w-6 h-6 rounded-full bg-primary-container text-white flex items-center justify-center shadow-[0_0_12px_rgba(225,29,72,0.8)] animate-pulse">
+<span class="w-2 h-2 rounded-full bg-white"></span>
+</div>
+<span class="font-label-md text-[10px] font-bold text-primary-container">Dipinjam</span>
+<span class="font-label-numeric text-[9px] text-primary-fixed-dim">24 Okt 13:00</span>
+</div>
+<!-- Stage 4: Selesai Kembali -->
+<div class="flex flex-col items-center gap-1 z-10 w-1/4">
+<div class="w-6 h-6 rounded-full bg-surface-container text-secondary-fixed-dim flex items-center justify-center">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span>
+</div>
+<span class="font-label-md text-[10px] font-bold text-secondary-fixed-dim">Kembali</span>
+<span class="font-label-numeric text-[9px] text-secondary-fixed-dim">Target 17:00</span>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="grid grid-cols-2 gap-2.5 pt-1">
+<button class="h-11 px-3 rounded-lg bg-white text-on-surface font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-slate-100 active:scale-[0.98] transition-all shadow-md" onclick="toggleBarcodeModal()">
+<span class="material-symbols-outlined text-[20px] text-on-surface">qr_code_2</span>
+<span>Tiket Barcode</span>
+</button>
+<button class="h-11 px-3 rounded-lg bg-surface-container text-cyan-200 font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-surface-container-high active:scale-[0.98] transition-all" onclick="shortcutRahmatAI()">
+<span class="material-symbols-outlined text-[20px] text-cyan-400">support_agent</span>
+<span>Tanya Rahmat</span>
+</button>
+</div>
+</div>
+</div>
+<!-- TIKET 2: MENUNGGU PERSETUJUAN (Pending Staff Teknik) -->
+<div class="flex flex-col gap-2.5 mt-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary-fixed-dim font-bold">Dalam Antrean Persetujuan</span>
+<span class="font-label-numeric text-[11px] text-secondary-fixed-dim font-mono">Antrean #2</span>
+</div>
+<div class="rounded-xl bg-surface-container-high/40 p-4 shadow-md flex flex-col gap-3 relative">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-numeric text-label-numeric text-secondary-fixed-dim font-mono">#MMTC-2024-0819</span>
+<span class="font-body-sm text-body-sm text-secondary-fixed-dim">Penggunaan Besok • 09:00 - 13:00 WIB</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+<span class="font-label-md text-label-md font-bold uppercase tracking-wider">Menunggu Persetujuan</span>
+</div>
+</div>
+<div class="flex items-center gap-3 bg-surface-container/30 p-2.5 rounded-lg">
+<div class="w-14 h-14 rounded-lg bg-surface-container-highest/20 overflow-hidden flex-shrink-0 relative">
+<img class="w-full h-full object-cover" data-alt="High tech field audio recorder Zoom H6 with directional condenser capsule mounted, isolated on dark reflective studio console." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp0CHmb2Zes-O8afO8ir6HZtDdVSZ6etUyOAsSub5uOZi9LCgY_NIOHFKu2sy_f4pqvtgq3B5xN91nfhRJ6DBWZ6hmMy7HsNFk6eR3SaYz7SNU5R60K3mopCvPZuQesc-35YQzCEoqjZj9IdCuraGcyM7H4fB1EOKuh7DTnt-9WN7p0xKv2LszlZ8SYKiGee7qf7wTetnRqk1KM9fk_o-6jGgA_iMcO0cNIRWFUZ4"/>
+<span class="absolute bottom-0.5 right-0.5 px-1 py-0.2 rounded bg-black/80 font-label-md text-[8px] text-white font-mono">1 Unit</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="font-title-sm text-title-sm font-bold text-white truncate">Zoom H6 Handy Recorder</div>
+<div class="font-body-sm text-body-sm text-secondary-fixed-dim truncate">Jumat, 25 Okt 2024 • Siaran Outdoor Kampus</div>
+<div class="font-label-md text-[11px] text-emerald-400 flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">event_available</span> Slot Terverifikasi di Google Sheets
+            </div>
+</div>
+</div>
+<!-- 4-Stage Stepper for Pending Ticket -->
+<div class="pt-1 pb-1">
+<div class="flex items-center justify-between text-center relative">
+<div class="absolute top-2.5 left-4 right-4 h-0.5 bg-surface-container -z-0">
+<div class="h-full bg-amber-400" style="width: 33%;"></div>
+</div>
+<div class="flex flex-col items-center gap-1 z-10 w-1/4">
+<div class="w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px]">check</span>
+</div>
+<span class="font-label-md text-[9px] font-bold text-white">Diajukan</span>
+</div>
+<div class="flex flex-col items-center gap-1 z-10 w-1/4">
+<div class="w-5 h-5 rounded-full bg-amber-400 text-on-surface flex items-center justify-center ring-4 ring-amber-400/20 animate-pulse">
+<span class="material-symbols-outlined text-[12px]">hourglass_top</span>
+</div>
+<span class="font-label-md text-[9px] font-bold text-amber-300">Verifikasi Staf</span>
+</div>
+<div class="flex flex-col items-center gap-1 z-10 w-1/4">
+<div class="w-5 h-5 rounded-full bg-surface-container text-secondary-fixed-dim flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px]">inventory_2</span>
+</div>
+<span class="font-label-md text-[9px] font-semibold text-secondary-fixed-dim">Pengambilan</span>
+</div>
+<div class="flex flex-col items-center gap-1 z-10 w-1/4">
+<div class="w-5 h-5 rounded-full bg-surface-container text-secondary-fixed-dim flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px]">done_all</span>
+</div>
+<span class="font-label-md text-[9px] font-semibold text-secondary-fixed-dim">Selesai</span>
+</div>
+</div>
+</div>
+<!-- Subtle Action Buttons for Pending State -->
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 py-2 px-3 rounded-lg bg-surface-container text-secondary-fixed-dim font-label-md text-label-md hover:text-white hover:bg-surface-container-high transition-colors">
+            Ubah Jadwal
+          </button>
+<button class="py-2 px-3 rounded-lg bg-transparent text-secondary-fixed-dim hover:text-rose-300 font-label-md text-label-md transition-colors">
+            Batalkan Pengajuan
+          </button>
+</div>
+</div>
+</div>
+<!-- LOG CARD: NOTIFIKASI PENOLAKAN TRANSPARAN (FR-06 Transparency Requirement) -->
+<div class="flex flex-col gap-2 mt-2">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary-fixed-dim font-bold">Catatan Penolakan Terbuka (FR-06)</span>
+<span class="font-label-numeric text-[11px] text-secondary-fixed-dim">Kemarin, 23 Okt</span>
+</div>
+<div class="rounded-xl bg-surface-container-high/30 p-4 flex flex-col gap-3 relative">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest/20 overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Classic Shure SM7B dynamic studio recording microphone on professional studio boom arm with dark acoustic panel background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuotOGX2A-ITYUx69YcRJohNcM1XymSCkxJQY_Kjg_YPD4uOpSRdJyNd4Oe0d5z4X7_Kqbm125OPEcG2nDZUf9XEw9PRpIJUUzfhjCYiGtuxyqwj8MnG-mb28mKLOgAAnXmdpSHBFdGsOgXrtLb7SwFLh5hdUNxyYfrk3nDiHg27qVMZ5g5fU6_woLN2S91EL12xLMuFzRpoauDrHDz0fui2lTO1cNoC_ppyMhSjg"/>
+</div>
+<div>
+<div class="font-title-sm text-title-sm font-bold text-white">Shure SM7B Broadcast Mic</div>
+<div class="font-label-numeric text-[11px] text-secondary-fixed-dim font-mono">#MMTC-2024-0798 • Slot Siaran Sore</div>
+</div>
+</div>
+<div class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 font-label-md text-label-md uppercase font-bold tracking-wider">
+            Ditolak Staf
+          </div>
+</div>
+<!-- Official Transparent Justification Box -->
+<div class="rounded-lg bg-surface-container/60 p-3 flex flex-col gap-1.5">
+<div class="flex items-center gap-1.5 font-label-md text-label-md text-rose-300 font-semibold">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span>Alasan Resmi Divisi Teknik:</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim leading-relaxed">
+            “Alat diprioritaskan untuk Siaran Khusus On-Air Wisuda STMM di Studio Utama. Silakan gunakan Rode PodMic atau ajukan kembali setelah 16:00 WIB.”
+          </p>
+</div>
+<!-- One-Click Smart Alternative Recommendation Button -->
+<button class="w-full py-2.5 px-3 rounded-lg bg-cyan-950/40 text-cyan-200 font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-cyan-900/50 transition-colors" onclick="shortcutRahmatRebook()">
+<span class="material-symbols-outlined text-[18px] text-cyan-400">magic_button</span>
+<span>Ajukan Ulang dengan Rekomendasi Rahmat</span>
+</button>
+</div>
+</div>
+<!-- Quick Service Actions & Handover Guidelines Banner -->
+<div class="rounded-xl bg-surface-container-high/40 p-4 flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 text-primary-container flex items-center justify-center flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[20px]">door_front</span>
+</div>
+<div class="flex-1">
+<div class="font-label-lg text-label-lg font-bold text-white">Panduan Pengambilan &amp; Pengembalian</div>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim mt-0.5">
+            Gedung Divisi Teknik Siaran MMTC Lt. 1 (Samping Studio 2 FM). Bawa Kartu Mahasiswa aktif &amp; pastikan cek fisik fungsi unit bersama teknisi jaga.
+          </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<button class="flex items-center gap-1.5 text-secondary-fixed-dim hover:text-white font-label-md text-label-md transition-colors">
+<span class="material-symbols-outlined text-[16px]">download</span>
+<span>Download Bukti Surat Pengantar PDF</span>
+</button>
+<button class="flex items-center gap-1 text-cyan-300 hover:text-cyan-200 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">map</span>
+<span>Peta Lab</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Interactive Modal: Barcode Pickup/Return Pass (Hidden by default) -->
+<div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4 transition-opacity duration-200 opacity-0 pointer-events-none" id="barcode-modal">
+<div class="w-full max-w-sm rounded-2xl bg-surface-container-high p-5 flex flex-col gap-4 shadow-2xl relative">
+<button class="absolute top-4 right-4 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-secondary-fixed-dim hover:text-white" onclick="toggleBarcodeModal()">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+<div class="text-center pt-2">
+<span class="font-label-md text-label-md uppercase tracking-wider text-secondary-fixed-dim font-bold">Fast-Pass Serah Terima Lab</span>
+<h2 class="font-headline-md text-headline-md font-bold text-white mt-0.5">Pindai di Meja Vault</h2>
+<p class="font-body-sm text-body-sm text-secondary-fixed-dim">Tunjukkan kepada Teknisi Jaga MMTC untuk verifikasi fisik alat</p>
+</div>
+<!-- Stylized Barcode Presentation -->
+<div class="bg-white rounded-xl p-4 flex flex-col items-center justify-center gap-2 shadow-inner">
+<!-- SVG 1D Barcode Sim -->
+<svg class="w-full h-16 text-black" preserveaspectratio="none" viewbox="0 0 200 60">
+<rect fill="currentColor" height="60" width="4" x="0" y="0"></rect>
+<rect fill="currentColor" height="60" width="2" x="6" y="0"></rect>
+<rect fill="currentColor" height="60" width="6" x="12" y="0"></rect>
+<rect fill="currentColor" height="60" width="2" x="22" y="0"></rect>
+<rect fill="currentColor" height="60" width="4" x="28" y="0"></rect>
+<rect fill="currentColor" height="60" width="8" x="36" y="0"></rect>
+<rect fill="currentColor" height="60" width="2" x="48" y="0"></rect>
+<rect fill="currentColor" height="60" width="4" x="54" y="0"></rect>
+<rect fill="currentColor" height="60" width="6" x="62" y="0"></rect>
+<rect fill="currentColor" height="60" width="2" x="72" y="0"></rect>
+<rect fill="currentColor" height="60" width="8" x="78" y="0"></rect>
+<rect fill="currentColor" height="60" width="4" x="90" y="0"></rect>
+<rect fill="currentColor" height="60" width="2" x="98" y="0"></rect>
+<rect fill="currentColor" height="60" width="6" x="104" y="0"></rect>
+<rect fill="currentColor" height="60" width="4" x="114" y="0"></rect>
+<rect fill="currentColor" height="60" width="8" x="122" y="0"></rect>
+<rect fill="currentColor" height="60" width="2" x="134" y="0"></rect>
+<rect fill="currentColor" height="60" width="4" x="140" y="0"></rect>
+<rect fill="currentColor" height="60" width="6" x="148" y="0"></rect>
+<rect fill="currentColor" height="60" width="2" x="158" y="0"></rect>
+<rect fill="currentColor" height="60" width="8" x="164" y="0"></rect>
+<rect fill="currentColor" height="60" width="4" x="176" y="0"></rect>
+<rect fill="currentColor" height="60" width="4" x="184" y="0"></rect>
+<rect fill="currentColor" height="60" width="4" x="192" y="0"></rect>
+</svg>
+<span class="font-label-numeric text-label-numeric font-mono font-bold tracking-widest text-black">MMTC-2024-0812-STMM</span>
+</div>
+<div class="flex items-center justify-between text-secondary-fixed-dim font-body-sm text-body-sm px-1">
+<span>Peminjam: <strong class="text-white">Raka Adhitya</strong></span>
+<span>Valid: <strong class="text-emerald-400">Hari ini, 17:00</strong></span>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container font-label-md text-label-md text-white hover:bg-surface-container-lowest transition-colors" onclick="toggleBarcodeModal()">
+        Tutup
+      </button>
+</div>
+</div>
+</div>
+<script>
+  // Ensure the bottom navigation bar tab-4 (Pinjam) is visibly active
+  (function setActiveNavPinjam() {
+    try {
+      const navLinks = document.querySelectorAll('nav a');
+      navLinks.forEach((link, idx) => {
+        const tally = link.querySelector('.tally-dot');
+        const icon = link.querySelector('.material-symbols-outlined');
+        if (idx === 3 || link.getAttribute('data-path') === 'peminjaman-aktivitas') {
+          link.classList.remove('text-secondary-fixed-dim');
+          link.classList.add('text-white');
+          if (tally) tally.classList.remove('opacity-0');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+        } else {
+          link.classList.remove('text-white');
+          link.classList.add('text-secondary-fixed-dim');
+          if (tally) tally.classList.add('opacity-0');
+          if (icon) icon.style.fontVariationSettings = "'FILL' 0";
+        }
+      });
+    } catch (e) {
+      console.warn('Nav sync notice:', e);
+    }
+  })();
+
+  // Toggle Barcode Modal
+  function toggleBarcodeModal() {
+    const modal = document.getElementById('barcode-modal');
+    if (!modal) return;
+    const isHidden = modal.classList.contains('pointer-events-none');
+    if (isHidden) {
+      modal.classList.remove('pointer-events-none', 'opacity-0');
+      modal.classList.add('pointer-events-auto', 'opacity-100');
+    } else {
+      modal.classList.add('pointer-events-none', 'opacity-0');
+      modal.classList.remove('pointer-events-auto', 'opacity-100');
+    }
+  }
+
+  // Segmented Tab Swapping
+  function switchTab(type) {
+    const btnActive = document.getElementById('tab-btn-active');
+    const btnHistory = document.getElementById('tab-btn-history');
+    const btnDeclined = document.getElementById('tab-btn-declined');
+    
+    [btnActive, btnHistory, btnDeclined].forEach(b => {
+      b.classList.remove('bg-primary-container', 'text-white', 'shadow-[0_0_12px_rgba(225,29,72,0.4)]');
+      b.classList.add('text-secondary-fixed-dim');
+    });
+
+    if (type === 'active') {
+      btnActive.classList.add('bg-primary-container', 'text-white', 'shadow-[0_0_12px_rgba(225,29,72,0.4)]');
+      btnActive.classList.remove('text-secondary-fixed-dim');
+    } else if (type === 'history') {
+      btnHistory.classList.add('bg-primary-container', 'text-white', 'shadow-[0_0_12px_rgba(225,29,72,0.4)]');
+      btnHistory.classList.remove('text-secondary-fixed-dim');
+    } else if (type === 'declined') {
+      btnDeclined.classList.add('bg-primary-container', 'text-white', 'shadow-[0_0_12px_rgba(225,29,72,0.4)]');
+      btnDeclined.classList.remove('text-secondary-fixed-dim');
+    }
+  }
+
+  // Shortcut to Rahmat AI screen
+  function shortcutRahmatAI() {
+    const rahmatLink = document.querySelector('nav a[data-path="rahmat-ai"]');
+    if (rahmatLink) rahmatLink.click();
+  }
+
+  function shortcutRahmatRebook() {
+    shortcutRahmatAI();
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-[#0A0A0A]/95 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.8)]" data-active-classes="text-white fill-1 [&amp;_span.tally-dot]:opacity-100"><div class="h-16 px-gutter flex items-center justify-around"><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-2 text-secondary-fixed-dim hover:text-white transition-colors group" data-path="siaran-hub" href="#"><div class="relative flex flex-col items-center justify-center"><span class="material-symbols-outlined text-[24px]">settings_input_antenna</span><span class="tally-dot opacity-0 w-1 h-1 rounded-full bg-primary-container mt-1 transition-opacity duration-200 shadow-[0_0_6px_rgba(225,29,72,0.9)]"></span></div><span class="font-label-md text-label-md tracking-tight mt-0.5">Siaran</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-2 text-secondary-fixed-dim hover:text-white transition-colors group" data-path="vault-alat" href="#"><div class="relative flex flex-col items-center justify-center"><span class="material-symbols-outlined text-[24px]">headphones</span><span class="tally-dot opacity-0 w-1 h-1 rounded-full bg-primary-container mt-1 transition-opacity duration-200 shadow-[0_0_6px_rgba(225,29,72,0.9)]"></span></div><span class="font-label-md text-label-md tracking-tight mt-0.5">Vault</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-2 text-secondary-fixed-dim hover:text-white transition-colors group" data-path="rahmat-ai" href="#"><div class="relative flex flex-col items-center justify-center"><div class="relative"><span class="material-symbols-outlined text-[24px] text-cyan-400">neurology</span><span class="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-primary-container animate-ping"></span></div><span class="tally-dot opacity-0 w-1 h-1 rounded-full bg-primary-container mt-1 transition-opacity duration-200 shadow-[0_0_6px_rgba(225,29,72,0.9)]"></span></div><span class="font-label-md text-label-md tracking-tight mt-0.5 text-cyan-200">Rahmat AI</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] px-2 text-secondary-fixed-dim hover:text-white transition-colors group" data-path="peminjaman-aktivitas" href="#"><div class="relative flex flex-col items-center justify-center"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="tally-dot opacity-0 w-1 h-1 rounded-full bg-primary-container mt-1 transition-opacity duration-200 shadow-[0_0_6px_rgba(225,29,72,0.9)]"></span></div><span class="font-label-md text-label-md tracking-tight mt-0.5">Pinjam</span></a></div></nav></body></html>

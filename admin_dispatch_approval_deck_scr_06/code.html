@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#0d1c2f;}body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-error-container": "#93000a", "inverse-surface": "#233144", "on-primary": "#ffffff", "on-tertiary": "#ffffff", "inverse-on-surface": "#ebf1ff", "on-secondary": "#ffffff", "on-surface-variant": "#5c3f40", "surface-bright": "#f8f9ff", "on-tertiary-container": "#fffaf9", "inverse-primary": "#ffb3b6", "background": "#f8f9ff", "on-tertiary-fixed": "#2a1700", "surface-container-highest": "#d5e3fd", "on-primary-fixed": "#40000c", "surface-container": "#e6eeff", "on-secondary-container": "#5c647a", "primary": "#b80035", "on-secondary-fixed": "#131b2e", "primary-fixed": "#ffdada", "on-primary-fixed-variant": "#920028", "on-secondary-fixed-variant": "#3f465c", "secondary": "#565e74", "error": "#ba1a1a", "tertiary": "#815100", "on-primary-container": "#fffaf9", "surface-dim": "#ccdbf4", "primary-container": "#e11d48", "outline": "#906f70", "surface-container-lowest": "#ffffff", "surface-container-low": "#eff4ff", "on-background": "#0d1c2f", "tertiary-fixed-dim": "#ffb95f", "outline-variant": "#e5bdbe", "tertiary-fixed": "#ffddb8", "surface": "#f8f9ff", "surface-variant": "#d5e3fd", "error-container": "#ffdad6", "on-surface": "#0d1c2f", "surface-container-high": "#dde9ff", "secondary-fixed-dim": "#bec6e0", "surface-tint": "#be0037", "on-error": "#ffffff", "tertiary-container": "#a36700", "secondary-fixed": "#dae2fd", "primary-fixed-dim": "#ffb3b6", "secondary-container": "#dae2fd", "on-tertiary-fixed-variant": "#653e00" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "margin": "1rem", "space-xl": "1.5rem", "space-md": "0.75rem", "space-xs": "0.25rem", "space-lg": "1rem", "gutter-compact": "0.5rem", "margin-expanded": "1.5rem", "space-sm": "0.5rem", "gutter": "1rem" }, fontFamily: { "headline-xl": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "title-sm": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "label-md": ["Inter"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-numeric": ["Inter"], "label-lg": ["Inter"], "headline-lg-mobile": ["Plus Jakarta Sans"] }, fontSize: { "headline-xl": ["36px", { lineHeight: "44px", letterSpacing: "-0.03em", fontWeight: "800" }], "headline-lg": ["28px", { lineHeight: "36px", letterSpacing: "-0.02em", fontWeight: "700" }], "body-lg": ["16px", { lineHeight: "24px", letterSpacing: "0em", fontWeight: "400" }], "body-sm": ["12px", { lineHeight: "16px", letterSpacing: "0.01em", fontWeight: "400" }], "title-sm": ["16px", { lineHeight: "22px", letterSpacing: "0em", fontWeight: "600" }], "headline-md": ["20px", { lineHeight: "26px", letterSpacing: "-0.01em", fontWeight: "700" }], "label-md": ["11px", { lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "700" }], "headline-xl-mobile": ["28px", { lineHeight: "34px", letterSpacing: "-0.02em", fontWeight: "800" }], "body-md": ["14px", { lineHeight: "20px", letterSpacing: "0em", fontWeight: "400" }], "label-numeric": ["13px", { lineHeight: "16px", letterSpacing: "0.04em", fontWeight: "700" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.02em", fontWeight: "600" }], "headline-lg-mobile": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "700" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen selection:bg-primary selection:text-on-primary"><header class="fixed top-0 w-full z-50 pt-safe bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex flex-col min-w-0 flex-1"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider truncate">MMTC Radio 107.7 FM STMM</span></div><div class="flex items-center gap-space-sm mt-0.5"><h1 class="font-headline-md text-headline-md text-on-surface tracking-tight truncate">Dispatch Deck</h1><div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/60"><span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span><span class="font-label-md text-[10px] font-bold text-on-secondary-fixed uppercase tracking-wider">STAF TEKNIK</span></div></div></div><div class="flex items-center gap-space-xs shrink-0"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-lg text-secondary hover:bg-surface-container-low transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container ring-2 ring-surface-container-lowest"></span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full text-on-surface">
+<!-- Operational Live Bar & Sync Header -->
+<div class="bg-inverse-surface text-inverse-on-surface p-space-lg shadow-md mb-space-lg">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse shadow-[0_0_8px_rgba(225,29,72,0.8)]"></span>
+<span class="font-label-md text-label-md uppercase tracking-wider text-inverse-primary">TALLY CONTROLLER</span>
+</div>
+<!-- Real-time sync badge -->
+<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest/10 backdrop-blur-md">
+<span class="w-2 h-2 rounded-full bg-[#10b981] animate-ping"></span>
+<span class="font-label-md text-[10px] text-inverse-on-surface">Sheets: Sinkron 12 dtk lalu</span>
+</div>
+</div>
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-inverse-on-surface tracking-tight">Dispatch &amp; Approval Deck</h2>
+<p class="font-body-sm text-body-sm text-surface-container-highest/80 mt-0.5">Divisi Teknik &amp; Logistik Siaran MMTC</p>
+</div>
+<!-- Quick toggle auto-check -->
+<div class="mt-space-xs flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary-fixed">verified_user</span>
+<span class="font-body-sm text-body-sm text-inverse-on-surface font-semibold">Mode Auto-Check Bentrok</span>
+</div>
+<button class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10b981]/20 text-[#10b981] transition-all" id="toggleBentrokBtn" onclick="toggleBentrokState()">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
+<span class="font-label-md text-label-md uppercase" id="toggleBentrokText">AKTIF</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Stat KPIs Grid -->
+<div class="px-margin mb-space-lg">
+<div class="grid grid-cols-3 gap-space-sm">
+<!-- Card 1 -->
+<div class="p-space-md rounded-lg bg-surface-container shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-[10px] text-secondary font-bold uppercase tracking-wider">Antrean</span>
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+</div>
+<div class="mt-2">
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-extrabold leading-none">3</div>
+<div class="font-label-md text-[11px] text-primary font-bold mt-1">Tiket Pending</div>
+</div>
+<div class="absolute -right-2 -bottom-2 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[44px]">pending_actions</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-md rounded-lg bg-surface-container shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-[10px] text-secondary font-bold uppercase tracking-wider">Aktif</span>
+<span class="w-2 h-2 rounded-full bg-[#10b981]"></span>
+</div>
+<div class="mt-2">
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-extrabold leading-none">8</div>
+<div class="font-label-md text-[11px] text-secondary font-bold mt-1">Di Tangan</div>
+</div>
+<div class="absolute -right-2 -bottom-2 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[44px]">devices</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-md rounded-lg bg-surface-container shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-[10px] text-secondary font-bold uppercase tracking-wider">Bentrok</span>
+<span class="w-2 h-2 rounded-full bg-[#f59e0b] animate-bounce"></span>
+</div>
+<div class="mt-2">
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-error font-extrabold leading-none">1</div>
+<div class="font-label-md text-[11px] text-tertiary font-bold mt-1">Terdeteksi</div>
+</div>
+<div class="absolute -right-2 -bottom-2 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[44px]">warning</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Filter Tabs (Horizontal Scroll Pill Bar) -->
+<div class="px-margin mb-space-lg overflow-x-auto no-scrollbar">
+<div class="flex items-center gap-space-xs shrink-0 py-0.5">
+<button class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md whitespace-nowrap shadow-sm">
+        Perlu Tindakan (3)
+      </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container text-secondary hover:text-on-surface font-label-md text-label-md whitespace-nowrap">
+        Siap Checkout Fisik (2)
+      </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container text-secondary hover:text-on-surface font-label-md text-label-md whitespace-nowrap">
+        Pengembalian Hari Ini (4)
+      </button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container text-secondary hover:text-on-surface font-label-md text-label-md whitespace-nowrap">
+        Semua Log
+      </button>
+</div>
+</div>
+<!-- Main Ticket Stream -->
+<div class="px-margin flex flex-col gap-space-lg mb-space-xl">
+<!-- Card 1: Priority Ticket with Conflict Warning (ANTI DOUBLE-BOOKING DETECTOR) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg relative overflow-hidden">
+<!-- Glow accent top edge -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-[#f59e0b]"></div>
+<!-- Ticket Header Info -->
+<div class="flex items-start justify-between gap-2 mb-space-md">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-numeric text-label-numeric text-on-surface font-bold">#DISP-2024-0820</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-md text-[10px] uppercase font-bold">
+              Prioritas Kelas
+            </span>
+</div>
+<p class="font-body-sm text-[11px] text-secondary mt-0.5">Diajukan 15 mnt lalu • On-Air Production</p>
+</div>
+<div class="p-1 rounded bg-surface-container text-secondary">
+<span class="material-symbols-outlined text-[20px]">error_outline</span>
+</div>
+</div>
+<!-- Borrower & Equipment Profile -->
+<div class="p-space-md rounded-lg bg-surface-container-low mb-space-md">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-container-highest shrink-0" data-alt="Close up student badge identification photo of Dimas Kurniawan, professional studio lighting broadcast student wearing lanyard against dark studio backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCecBb7ig_cVLHof9nzQzKkeb2cLrQx6NDU977QiywylxBr_kGNF_9wQpgJ3af1MJCaBYoFGNghfEv1Zry41FKmfqo58wznQRuO7k_9K5yVfgfxqmsCUKbFIhe8q2qs8PfVz4G14ZBqxjNXxRCoEa7ov1KQ5wbvLDsn6P7rb8HpufN89TWrt5FaiRu5BWYbKz-9dKk4uosvfdUqazhbkpdbB2QJXVcyH9ruWPvdUk4">
+<div class="min-w-0 flex-1">
+<div class="font-title-sm text-title-sm text-on-surface truncate">Dimas Kurniawan</div>
+<p class="font-body-sm text-[12px] text-secondary truncate">NIM 22/MMTC/04910 • Praktik Siaran On-Air Sore</p>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-medium">Perangkat:</span>
+<span class="font-bold text-on-surface">Zoom H6 Handy Recorder (1 Unit)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-medium">Waktu Sewa:</span>
+<span class="font-semibold text-primary">Jumat, 25 Okt | 14:00 - 18:00 WIB</span>
+</div>
+</div>
+</div>
+<!-- AMBER CAUTION BANNER (Conflict Detector) -->
+<div class="p-space-md rounded-lg bg-[#f59e0b]/10 text-on-surface mb-space-md flex flex-col gap-1">
+<div class="flex items-center gap-1.5 text-[#b45309] font-bold text-body-sm">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span>Deteksi Bentrok Jadwal On-Air!</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface leading-snug">
+          Slot waktu overlap 1 jam dengan siaran <strong class="text-on-surface font-semibold">Wisuda MMTC di Studio Utama</strong>. Sisa kuota unit di vault: <span class="font-bold text-error">0 unit</span>.
+        </p>
+</div>
+<!-- Smart AI Suggestion by Rahmat -->
+<div class="p-space-md rounded-lg bg-secondary-container/30 text-on-secondary-fixed mb-space-lg flex items-start gap-2.5">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-on-primary">smart_toy</span>
+</div>
+<div class="flex-1">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary font-bold">Rekomendasi Rahmat Agent</span>
+<p class="font-body-sm text-[12px] text-on-surface mt-0.5">
+            Alihkan borrower ke <span class="font-bold text-on-surface">Zoom H5 (Tersedia)</span> atau geser jadwal mulai peminjaman ke pukul <span class="font-bold text-on-surface">15:30 WIB</span>.
+          </p>
+</div>
+</div>
+<!-- Action Button Group -->
+<div class="flex flex-col gap-2">
+<div class="grid grid-cols-2 gap-2">
+<button class="h-11 px-3 rounded-lg bg-error-container text-on-error-container font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 transition-all" onclick="openRejectModal('DISP-2024-0820')">
+<span class="material-symbols-outlined text-[18px]">cancel</span>
+<span>Tolak &amp; Beri Alasan</span>
+</button>
+<button class="h-11 px-3 rounded-lg bg-secondary-container text-on-secondary-fixed font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 transition-all" onclick="applyRahmatAlternative()">
+<span class="material-symbols-outlined text-[18px]">swap_horiz</span>
+<span>Tawar Alternatif</span>
+</button>
+</div>
+<button class="w-full h-10 rounded-lg bg-surface-container-high text-secondary/70 font-label-md text-label-md font-bold uppercase tracking-wider flex items-center justify-center gap-1 cursor-not-allowed" disabled="">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+<span>Override &amp; Setujui (Otoritas Lab)</span>
+</button>
+</div>
+</div>
+<!-- Card 2: Clean Validated Ticket (READY FOR INSTANT APPROVAL) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg relative overflow-hidden">
+<!-- Glow accent top edge -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-[#10b981]"></div>
+<div class="flex items-start justify-between gap-2 mb-space-md">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-numeric text-label-numeric text-on-surface font-bold">#DISP-2024-0819</span>
+<span class="px-2 py-0.5 rounded-full bg-[#10b981]/15 text-[#059669] font-label-md text-[10px] uppercase font-bold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-[#10b981]"></span>
+              Lolos Verifikasi
+            </span>
+</div>
+<p class="font-body-sm text-[11px] text-secondary mt-0.5">Diajukan 30 mnt lalu • Riset Feature Radio</p>
+</div>
+<div class="p-1 rounded bg-surface-container text-[#10b981]">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+</div>
+<!-- Student & Item Box -->
+<div class="p-space-md rounded-lg bg-surface-container-low mb-space-md">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-container-highest shrink-0" data-alt="Student identification portrait photo of Raka Adhitya smiling neatly in front of an acoustic studio wall with microphone boom arm visible in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkv94SMbWocUkRTV-l8dLUkXzaUQj9cVsvcNi2r0WzrZ5-2zHbRKHgmsw9-e4lgAFTlKvwUwI2wrd6tgTlCkAL8iKmRESJiGqpG8hZsvQjquWOWaesWrnsygBNmHC2Jdgm3C1pWsBsUcBoNuMIABy7MizygywD2SR69Q-LYRBaBS5rY_8OOUL4KHr_VhMEHiuMJlCpP5Ir-oItOZ8dgL4oWAR-Y3w0SL36lB8p8j4">
+<div class="min-w-0 flex-1">
+<div class="font-title-sm text-title-sm text-on-surface truncate">Raka Adhitya</div>
+<p class="font-body-sm text-[12px] text-secondary truncate">NIM 22/MMTC/04812 • Feature Dokumenter Radio</p>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex flex-col gap-1.5">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-medium">Perangkat:</span>
+<span class="font-bold text-on-surface">Rode Wireless GO II Dual Mic (2 Unit)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-medium">Waktu Sewa:</span>
+<span class="font-semibold text-on-surface">Kamis, 24 Okt | 13:00 - 17:00 WIB</span>
+</div>
+</div>
+</div>
+<!-- Emerald Verification Box -->
+<div class="p-space-md rounded-lg bg-[#10b981]/10 text-on-surface mb-space-lg flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-[#059669] shrink-0 mt-0.5">verified</span>
+<p class="font-body-sm text-[12px] text-on-surface leading-snug">
+          Kuota Vault Siap (Sisa 1 Unit aman). Tidak ada bentrok jadwal On-Air siaran. Dosen pengampu terverifikasi via KRS.
+        </p>
+</div>
+<!-- Dual Instant Action Buttons -->
+<div class="grid grid-cols-3 gap-2">
+<button class="col-span-1 h-12 rounded-lg bg-surface-container text-secondary font-label-lg text-label-lg font-bold flex items-center justify-center transition-all hover:bg-surface-container-high" onclick="quickReject('DISP-2024-0819')">
+          Tolak
+        </button>
+<button class="col-span-2 h-12 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5 shadow-[0_0_16px_rgba(225,29,72,0.35)] transition-all active:scale-[0.98]" id="approveBtn819" onclick="approveTicket('DISP-2024-0819')">
+<span class="material-symbols-outlined text-[20px]">thumb_up</span>
+<span>Setujui Peminjaman ✓</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Ready for Physical Handover (CHECKOUT MEJA TEKNIK) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-md p-space-lg relative overflow-hidden">
+<!-- Glow accent top edge -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-secondary"></div>
+<div class="flex items-start justify-between gap-2 mb-space-md">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-label-numeric text-label-numeric text-on-surface font-bold">#DISP-2024-0812</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-fixed font-label-md text-[10px] uppercase font-bold">
+              Siap Serah Terima
+            </span>
+</div>
+<p class="font-body-sm text-[11px] text-[#059669] font-semibold mt-0.5">● Disetujui - Menunggu Pengambilan Meja</p>
+</div>
+<div class="p-1 rounded bg-surface-container text-on-surface">
+<span class="material-symbols-outlined text-[20px]">desk</span>
+</div>
+</div>
+<div class="p-space-md rounded-lg bg-surface-container-low mb-space-md">
+<div class="flex items-center gap-3">
+<img class="w-11 h-11 rounded-lg object-cover bg-surface-container-highest shrink-0" data-alt="Student borrower identification headshot of Sarah Bella with broadcast headphones around her neck smiling in radio studio booth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC84MOhjP-L6pkU8Ih4ElEsG_e7UOY6L4_GsdGM7eVnho-UK-SNWOxNTGE9IYvFIlgkbZNl0VM9G1lp97eq8z4MdFwMRrUzrGQIcmDKj5r3P7UHsDLk2H68YZmC6bNjlrHzUGI3zXibmLFuaRrc7JFdqZvKJvvElfQ6QpZXS3JaVd5msntZ1wy9GKCd-OqnDYanYJOiaU4G8gUN70M7y7Cj0LoGAjpQa090QYaC50">
+<div class="min-w-0 flex-1">
+<div class="font-title-sm text-title-sm text-on-surface truncate">Sarah Bella</div>
+<p class="font-body-sm text-[12px] text-secondary truncate">NIM 21/MMTC/04620 • Podcaster Club</p>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex flex-col gap-1">
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-medium">Unit:</span>
+<span class="font-bold text-on-surface">Shure SM7B Broadcast Mic + Stand Desk</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<span class="text-secondary font-medium">Kunci Vault:</span>
+<span class="font-bold text-primary">Loker #04 (Teknik)</span>
+</div>
+</div>
+</div>
+<!-- Barcode Scanner Quick Action Button -->
+<button class="w-full py-3 px-space-md rounded-lg bg-inverse-surface text-inverse-on-surface flex flex-col items-center justify-center gap-1 shadow-md hover:bg-surface-tint transition-all" onclick="triggerBarcodeScanner()">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[22px] text-primary-fixed">qr_code_scanner</span>
+<span class="font-label-lg text-label-lg text-inverse-on-surface font-bold tracking-wide">[ Scan Barcode Mahasiswa ]</span>
+</div>
+<span class="font-body-sm text-[11px] text-surface-container-highest/70">Verifikasi fisik sebelum serah terima kunci lab &amp; unit</span>
+</button>
+</div>
+</div>
+<!-- Audit & Quick GSheets Push Banner -->
+<div class="px-margin mb-space-xl">
+<div class="p-space-md rounded-lg bg-surface-container-high flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[20px] text-[#10b981] shrink-0">table_chart</span>
+<div class="min-w-0">
+<p class="font-body-sm text-[11px] text-on-surface font-semibold truncate">MMTC_Radio_Inventory_Master_2024.xlsx</p>
+<p class="font-body-sm text-[10px] text-secondary truncate">Tersambung Real-time • Audit log terekam permanen</p>
+</div>
+</div>
+<a class="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded bg-surface-container-lowest text-primary font-label-md text-label-md font-bold shadow-sm" href="#" onclick="openRawSheetsNotice(event)">
+<span>Buka</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+</div>
+<!-- Interactive Feedback Toast (DOM container) -->
+<div class="fixed bottom-20 left-4 right-4 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex justify-center" id="deckToast">
+<div class="px-4 py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface shadow-xl flex items-center gap-2 text-body-sm font-semibold" id="deckToastContent">
+<span class="material-symbols-outlined text-[18px] text-[#10b981]">check_circle</span>
+<span id="deckToastMsg">Aksi berhasil diproses.</span>
+</div>
+</div><div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-inverse-surface/80 backdrop-blur-md transition-opacity duration-300" id="rejectModal" role="dialog" aria-modal="true"><div class="w-full max-w-lg bg-surface-container-lowest rounded-t-2xl sm:rounded-2xl shadow-xl flex flex-col max-h-[90vh] overflow-hidden border border-outline-variant/30 animate-in fade-in zoom-in duration-200"><div class="p-space-lg bg-inverse-surface text-inverse-on-surface flex items-start justify-between border-b border-surface-container-highest/20"><div class="flex flex-col gap-0.5 min-w-0 pr-2"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-error text-[20px]">cancel</span><h3 class="font-headline-md text-title-sm text-inverse-on-surface font-bold tracking-tight">Tolak Pengajuan &amp; Beri Alasan</h3></div><p class="font-body-sm text-[12px] text-surface-container-highest/80 truncate">#DISP-2024-0820 • Dimas Kurniawan (Zoom H6 Handy Recorder)</p></div><button aria-label="Tutup Modal" class="w-8 h-8 rounded-full bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 flex items-center justify-center text-inverse-on-surface shrink-0 transition-colors" onclick="closeRejectModal()"><span class="material-symbols-outlined text-[18px]">close</span></button></div><div class="p-space-lg overflow-y-auto flex flex-col gap-space-md text-on-surface"><div class="flex flex-col gap-1.5"><label class="font-label-md text-label-md uppercase tracking-wider text-secondary font-bold flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">rule</span><span>Opsi Alasan Cepat (Preset)</span></label><div class="flex flex-col gap-2" id="presetReasonsGroup"><label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-surface-container border border-primary/40 cursor-pointer text-body-sm"><input type="radio" name="rejectReason" checked="" class="accent-primary text-primary" onchange="selectPresetReason(0)"><span class="text-[13px] font-semibold text-on-surface">Jadwal bentrok dengan Siaran Utama / Wisuda STMM</span></label><label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container border border-surface-container-highest cursor-pointer text-body-sm transition-colors"><input type="radio" name="rejectReason" class="accent-primary text-primary" onchange="selectPresetReason(1)"><span class="text-[13px] text-secondary font-medium">Stok unit di Vault habis / dalam pemeliharaan</span></label><label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container border border-surface-container-highest cursor-pointer text-body-sm transition-colors"><input type="radio" name="rejectReason" class="accent-primary text-primary" onchange="selectPresetReason(2)"><span class="text-[13px] text-secondary font-medium">KRS / Rekomendasi Dosen Pengampu belum valid</span></label><label class="flex items-center gap-2.5 p-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container border border-surface-container-highest cursor-pointer text-body-sm transition-colors"><input type="radio" name="rejectReason" class="accent-primary text-primary" onchange="selectPresetReason(3)"><span class="text-[13px] text-secondary font-medium">Batas kuota maksimal peminjaman terlampaui</span></label></div></div><div class="flex flex-col gap-1.5"><label class="font-label-md text-label-md uppercase tracking-wider text-secondary font-bold flex items-center justify-between"><span>Catatan Resmi Staf Teknik</span><span class="text-[10px] text-primary font-semibold lowercase">disinkron ke notifikasi mahasiswa</span></label><textarea id="rejectNotesArea" rows="3" class="w-full p-space-sm rounded-lg bg-surface-container text-on-surface text-[12px] font-body-sm border border-surface-container-highest focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Tulis catatan resmi penolakan...">Pengajuan Anda bentrok dengan gladi resik siaran Wisuda MMTC di Studio Utama. Kami merekomendasikan untuk beralih meminjam Zoom H5 (Tersedia) atau ubah slot jadwal peminjaman ke pukul 15:30 WIB.</textarea></div><div class="p-space-sm rounded-lg bg-secondary-container/20 border border-secondary-container flex items-start gap-2.5"><input type="checkbox" id="includeRahmatAiCheck" checked="" class="mt-1 accent-primary rounded"><label for="includeRahmatAiCheck" class="text-[12px] text-on-surface cursor-pointer select-none leading-snug"><span class="font-bold text-primary">Sertakan rekomendasi alat alternatif via Rahmat AI</span> ke notifikasi mahasiswa agar dapat langsung memilih alat pengganti otomatis tanpa tiket baru.</label></div></div><div class="p-space-md bg-surface-container-low border-t border-surface-container-highest/40 flex items-center justify-end gap-2"><button type="button" class="h-10 px-4 rounded-lg bg-surface-container hover:bg-surface-container-high text-secondary font-label-md text-label-md font-bold transition-colors" onclick="closeRejectModal()">Batal / Kembali</button><button type="button" id="confirmRejectSubmitBtn" class="h-10 px-4 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center gap-1.5 shadow-md active:scale-95 transition-all" onclick="submitRejection('DISP-2024-0820')"><span class="material-symbols-outlined text-[16px]">send</span><span>Kirim Penolakan &amp; Notifikasi</span></button></div></div></div>
+</div>
+<script>
+  function showToast(message, isSuccess = true) {
+    const toast = document.getElementById('deckToast');
+    const toastMsg = document.getElementById('deckToastMsg');
+    const toastContent = document.getElementById('deckToastContent');
+    if (!toast || !toastMsg) return;
+
+    toastMsg.textContent = message;
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    setTimeout(() => {
+      toast.classList.add('translate-y-20', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 2800);
+  }
+
+  function toggleBentrokState() {
+    const btn = document.getElementById('toggleBentrokBtn');
+    const label = document.getElementById('toggleBentrokText');
+    if (!btn || !label) return;
+
+    if (label.textContent === 'AKTIF') {
+      label.textContent = 'NON-AKTIF';
+      btn.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/20 text-secondary transition-all';
+      showToast('Mode Deteksi Bentrok dinonaktifkan sementara.');
+    } else {
+      label.textContent = 'AKTIF';
+      btn.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#10b981]/20 text-[#10b981] transition-all';
+      showToast('Mode Deteksi Bentrok otomatis AKTIF.');
+    }
+  }
+
+  function approveTicket(ticketId) {
+    const btn = document.getElementById('approveBtn819');
+    if (btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Menyinkronkan...</span>';
+      setTimeout(() => {
+        btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">done_all</span><span>Disetujui!</span>';
+        btn.className = 'col-span-2 h-12 rounded-lg bg-[#10b981] text-white font-label-lg text-label-lg font-bold flex items-center justify-center gap-1.5';
+        showToast('Tiket ' + ticketId + ' disetujui. QR Pengambilan dikirim ke Mahasiswa.');
+      }, 700);
+    }
+  }
+
+  function quickReject(ticketId) {
+    showToast('Tiket ' + ticketId + ' dialihkan ke form penolakan.');
+  }
+
+  function openRejectModal(ticketId) {
+    showToast('Membuka dialog penolakan tiket ' + ticketId);
+  }
+
+  function applyRahmatAlternative() {
+    showToast('Tawaran Zoom H5 dikirimkan ke Dimas via notifikasi aplikasi.');
+  }
+
+  function triggerBarcodeScanner() {
+    showToast('Mengaktifkan kamera pemindai barcode meja serah terima...');
+  }
+
+  function openRawSheetsNotice(e) {
+    e.preventDefault();
+    showToast('Membuka Google Sheets Master MMTC Radio...');
+  }
+</script><script>window.openRejectModal = function(ticketId) { const modal = document.getElementById('rejectModal'); if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); } }; window.closeRejectModal = function() { const modal = document.getElementById('rejectModal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } }; window.selectPresetReason = function(index) { const notes = document.getElementById('rejectNotesArea'); if (!notes) return; const presets = [ 'Pengajuan Anda bentrok dengan gladi resik siaran Wisuda MMTC di Studio Utama. Kami merekomendasikan untuk beralih meminjam Zoom H5 (Tersedia) atau ubah slot jadwal peminjaman ke pukul 15:30 WIB.', 'Unit Zoom H6 Handy Recorder saat ini sedang dalam jadwal servis & kalibrasi audio lab mingguan. Silakan pilih alternatif unit portabel lain.', 'Rekomendasi dosen pengampu siaran belum diverifikasi pada portal KRS semester ini. Harap lengkapi validasi KRS terlebih dahulu.', 'Peminjaman unit melebihi alokasi durasi operasional harian. Mohon sesuaikan durasi sewa maksimal 3 jam per shift siaran.' ]; if (presets[index]) { notes.value = presets[index]; } }; window.submitRejection = function(ticketId) { const btn = document.getElementById('confirmRejectSubmitBtn'); if (btn) { btn.innerHTML = '<span class="material-symbols-outlined text-[16px] animate-spin">sync</span><span>Mengirimkan...</span>'; } setTimeout(function() { window.closeRejectModal(); if (typeof showToast === 'function') { showToast('Tiket ' + ticketId + ' ditolak. Notifikasi & saran alternatif terkirim!'); } if (btn) { btn.innerHTML = '<span class="material-symbols-outlined text-[16px]">send</span><span>Kirim Penolakan & Notifikasi</span>'; } }, 700); };</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.05)]" data-active-classes="text-primary-container font-bold"><div class="h-16 px-gutter-compact grid grid-cols-4 items-center"><a aria-current="page" class="relative flex flex-col items-center justify-center h-full gap-1 transition-colors text-primary-container font-bold" data-path="dispatch-deck" href="#"><span class="material-symbols-outlined text-[22px]">tune</span><span class="font-label-md text-label-md leading-none tracking-tight">Dispatch</span></a><a class="relative flex flex-col items-center justify-center h-full gap-1 text-secondary transition-colors" data-path="jadwal-on-air" href="#"><span class="material-symbols-outlined text-[22px]">calendar_view_week</span><span class="font-label-md text-label-md leading-none tracking-tight">Jadwal On-Air</span></a><a class="relative flex flex-col items-center justify-center h-full gap-1 text-secondary transition-colors" data-path="inventaris-vault" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-md text-label-md leading-none tracking-tight">Inventaris Vault</span></a><a class="relative flex flex-col items-center justify-center h-full gap-1 text-secondary transition-colors" data-path="log-audit" href="#"><span class="material-symbols-outlined text-[22px]">fact_check</span><span class="font-label-md text-label-md leading-none tracking-tight">Log &amp; Audit</span></a></div></nav>
+
+</body></html>

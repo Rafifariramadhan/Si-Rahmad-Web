@@ -1,0 +1,54 @@
+# ============================================================
+# .gitignore — SiRahmat (PHP Native + MySQL / XAMPP)
+# ============================================================
+
+# Environment & Secrets (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+config/.env.php
+!config/.env.example.php
+*.pem
+*.key
+*.crt
+*.p12
+
+# Dependencies & Build Artifacts
+vendor/
+node_modules/
+dist/
+build/
+.cache/
+
+# Runtime User Uploads (keep directory structure & .htaccess)
+uploads/attachments/*
+!uploads/attachments/.gitkeep
+uploads/equipment/*
+!uploads/equipment/.gitkeep
+
+# Logs & Temporary Files
+*.log
+error_log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Local Database Backups / Dumps
+*.sql.gz
+*.sql.zip
+*.sqlite
+*.sqlite3
+
+# OS & Editor Files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
